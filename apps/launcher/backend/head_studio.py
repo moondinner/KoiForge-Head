@@ -38,12 +38,13 @@ KEEP = {"read": {"1"}, "fit": {"1", "2", "16", "3", "9"}, "full": set(TYPES)}
 
 
 def _template(chosen):
-    # The split-ear solver expects aligned original and earless regions.
-    return head_source.BLUEPRINT if "comboSettings" in chosen["光头分区"]["files"] else NATIVE
+    # K0.3 derives its earless copy from the selected mask and verifies the pair.
+    # comboSettings is provenance for the M0 generator, not a routing switch.
+    return head_source.BLUEPRINT
 
 
 def _route(chosen):
-    return "K0 原生" if _template(chosen) == NATIVE else "K0.3 组合"
+    return "K0.3 实测下颌 · 上睫毛贴合"
 
 
 def _keep(mode, native):
