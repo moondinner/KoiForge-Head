@@ -1,0 +1,310 @@
+{
+  "KF2Source": {
+    "display_name": "01  选择角色与素材版本",
+    "description": "选择 M0 归档或旧版素材。也可从 M0 连入 manifest。直接接图需要头像、全身、光头和分色四项。",
+    "inputs": {
+      "selection": {
+        "name": "角色 / 版本"
+      },
+      "cache": {
+        "name": "阶段缓存"
+      },
+      "role_name": {
+        "name": "新角色名"
+      },
+      "manifest": {
+        "name": "版本清单"
+      },
+      "face": {
+        "name": "高清头像"
+      },
+      "body": {
+        "name": "全身 T-Pose"
+      },
+      "bald": {
+        "name": "光头正视"
+      },
+      "mask": {
+        "name": "五官分色"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "角色素材"
+      },
+      "1": {
+        "name": "高清头像"
+      },
+      "2": {
+        "name": "全身 T-Pose"
+      },
+      "3": {
+        "name": "版本号"
+      }
+    }
+  },
+  "KF2Check": {
+    "display_name": "02  光头与分色预检",
+    "description": "使用原版预检。试换光头和分色时，旧局部贴图自动失效。",
+    "inputs": {
+      "source": {
+        "name": "角色素材"
+      },
+      "bald": {
+        "name": "光头正视"
+      },
+      "mask": {
+        "name": "五官分色"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "预检结果"
+      },
+      "1": {
+        "name": "光头正视"
+      },
+      "2": {
+        "name": "预检分色"
+      },
+      "3": {
+        "name": "检查报告"
+      }
+    }
+  },
+  "KF2Fit": {
+    "display_name": "03  原生滑杆与灰模",
+    "description": "原生 32 项滑杆求解。保留原版限制与补偿，输出滑杆数值和原始文件。",
+    "inputs": {
+      "ready": {
+        "name": "预检结果"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "原生灰模"
+      },
+      "1": {
+        "name": "三视图"
+      },
+      "2": {
+        "name": "定位参考"
+      },
+      "3": {
+        "name": "滑杆数值 JSON"
+      },
+      "4": {
+        "name": "参数文件"
+      },
+      "5": {
+        "name": "模型路径"
+      }
+    }
+  },
+  "KF2Texture": {
+    "display_name": "04  虹膜、眉睫与表情",
+    "description": "按原程序完成虹膜、眉睫、面颊和表情。quality 控制原版眼部反馈精度。",
+    "inputs": {
+      "fit": {
+        "name": "原生灰模"
+      },
+      "quality": {
+        "name": "眼部精度"
+      },
+      "iris_mode": {
+        "name": "虹膜来源"
+      },
+      "iris": {
+        "name": "单虹膜"
+      },
+      "irisCalibration": {
+        "name": "双眼校准"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "眉睫与表情"
+      },
+      "1": {
+        "name": "睁眼 / 闭眼"
+      },
+      "2": {
+        "name": "半张 / 张嘴"
+      },
+      "3": {
+        "name": "模型路径"
+      },
+      "4": {
+        "name": "检查报告"
+      }
+    }
+  },
+  "KF2EarDraft": {
+    "display_name": "05  侧耳底稿",
+    "description": "运行 KKM 侧耳 prepare，输出原始补绘底稿。",
+    "inputs": {
+      "texture": {
+        "name": "眉睫与表情"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "侧耳底稿"
+      },
+      "1": {
+        "name": "补绘参考"
+      },
+      "2": {
+        "name": "检查报告"
+      }
+    }
+  },
+  "KF2Ears": {
+    "display_name": "06  侧耳烘焙",
+    "description": "可替换单张侧耳补绘，或使用原版参考色烘焙。",
+    "inputs": {
+      "ear_draft": {
+        "name": "侧耳底稿"
+      },
+      "art_mode": {
+        "name": "侧耳方式"
+      },
+      "ear": {
+        "name": "侧耳补绘"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "含侧耳"
+      },
+      "1": {
+        "name": "三视图"
+      },
+      "2": {
+        "name": "模型路径"
+      },
+      "3": {
+        "name": "检查报告"
+      }
+    }
+  },
+  "KF2LidDraft": {
+    "display_name": "07  左右下眼睑底稿",
+    "description": "输出画面左和画面右两份原尺寸下眼睑底稿。",
+    "inputs": {
+      "ears": {
+        "name": "含侧耳"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "下眼睑底稿"
+      },
+      "1": {
+        "name": "画面左侧"
+      },
+      "2": {
+        "name": "画面右侧"
+      },
+      "3": {
+        "name": "检查报告"
+      }
+    }
+  },
+  "KF2Lids": {
+    "display_name": "08  下眼睑烘焙",
+    "description": "画面左右支持分别接入补绘图。未接线的侧别使用所选角色的同侧贴图。",
+    "inputs": {
+      "lid_draft": {
+        "name": "下眼睑底稿"
+      },
+      "eyelidL": {
+        "name": "左侧补绘"
+      },
+      "eyelidR": {
+        "name": "右侧补绘"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "完整头部"
+      },
+      "1": {
+        "name": "睁眼"
+      },
+      "2": {
+        "name": "闭眼"
+      },
+      "3": {
+        "name": "模型路径"
+      },
+      "4": {
+        "name": "检查报告"
+      }
+    }
+  },
+  "KF2Output": {
+    "display_name": "09  选择输出阶段",
+    "description": "选择要生成的阶段，ComfyUI 按需计算对应分支。分别输出可直接读取的模型路径、记录与参数。",
+    "inputs": {
+      "target": {
+        "name": "输出阶段"
+      },
+      "fit": {
+        "name": "原生灰模"
+      },
+      "texture": {
+        "name": "眉睫与表情"
+      },
+      "ears": {
+        "name": "含侧耳"
+      },
+      "lids": {
+        "name": "完整头部"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "模型路径"
+      },
+      "1": {
+        "name": "版本清单"
+      },
+      "2": {
+        "name": "参数文件"
+      },
+      "3": {
+        "name": "结果与提醒"
+      }
+    }
+  },
+  "KF2Inspect": {
+    "display_name": "10  原生滑杆读数",
+    "description": "查看原生解算值与边界提示。按 KK 编号导出单项浮点值，保持拟合模型不变。",
+    "inputs": {
+      "fit": {
+        "name": "原生灰模"
+      },
+      "slider_id": {
+        "name": "读取编号"
+      },
+      "decimals": {
+        "name": "显示小数位"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "参数表"
+      },
+      "1": {
+        "name": "解算值"
+      },
+      "2": {
+        "name": "初始值"
+      },
+      "3": {
+        "name": "到达边界"
+      }
+    }
+  }
+}

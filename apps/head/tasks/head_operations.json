@@ -1,0 +1,2426 @@
+{
+  "KFCPair": {
+    "title": "角色双输入及生成设置",
+    "package": "koiforge_character",
+    "category": "KoiForge/角色子素材",
+    "description": "",
+    "inputs": {
+      "character": {
+        "type": "COMBO",
+        "required": true,
+        "optionsFrom": "characters"
+      },
+      "new_name": {
+        "type": "STRING",
+        "required": true,
+        "default": ""
+      },
+      "mode": {
+        "type": "COMBO",
+        "required": true,
+        "default": "离线制作与复用",
+        "choices": [
+          "离线制作与复用",
+          "付费补齐缺图"
+        ]
+      },
+      "model": {
+        "type": "STRING",
+        "required": true,
+        "default": "doubao-seedream-5-0-flash-260915"
+      },
+      "max_requests": {
+        "type": "INT",
+        "required": true,
+        "default": 0,
+        "min": 0,
+        "max": 24
+      },
+      "batch": {
+        "type": "STRING",
+        "required": true,
+        "default": "",
+        "tooltip": "仅付费模式使用。每批次对应独立限额，相同请求不重试。"
+      },
+      "include_history": {
+        "type": "BOOLEAN",
+        "required": true,
+        "default": true,
+        "tooltip": "附带旧版参考，不参与拟合或生成"
+      },
+      "portrait": {
+        "type": "IMAGE",
+        "required": false
+      },
+      "tpose": {
+        "type": "IMAGE",
+        "required": false
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KF_ROLE_DRAFT",
+        "label": "materials"
+      },
+      "1": {
+        "type": "IMAGE",
+        "label": "preview"
+      }
+    },
+    "sink": false
+  },
+  "KFCHead": {
+    "title": "光头正视与五官分色",
+    "package": "koiforge_character",
+    "category": "KoiForge/角色子素材",
+    "description": "",
+    "inputs": {
+      "role": {
+        "type": "KF_ROLE_DRAFT",
+        "required": true
+      },
+      "bald_prompt": {
+        "type": "STRING",
+        "required": true,
+        "multiline": true,
+        "prompt": "bald"
+      },
+      "mask_prompt": {
+        "type": "STRING",
+        "required": true,
+        "multiline": true,
+        "prompt": "mask"
+      },
+      "bald": {
+        "type": "IMAGE",
+        "required": false
+      },
+      "mask": {
+        "type": "IMAGE",
+        "required": false
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KF_ROLE_DRAFT",
+        "label": "materials"
+      },
+      "1": {
+        "type": "IMAGE",
+        "label": "preview"
+      }
+    },
+    "sink": false
+  },
+  "KFCDetail": {
+    "title": "虹膜、侧耳与左右下眼睑",
+    "package": "koiforge_character",
+    "category": "KoiForge/角色子素材",
+    "description": "",
+    "inputs": {
+      "head": {
+        "type": "KF_ROLE_DRAFT",
+        "required": true
+      },
+      "iris_type": {
+        "type": "COMBO",
+        "required": true,
+        "default": "单虹膜",
+        "choices": [
+          "单虹膜",
+          "双眼校准"
+        ]
+      },
+      "prepare_closed": {
+        "type": "BOOLEAN",
+        "required": true,
+        "default": false
+      },
+      "ear_draft": {
+        "type": "BOOLEAN",
+        "required": true,
+        "default": true
+      },
+      "iris_prompt": {
+        "type": "STRING",
+        "required": true,
+        "multiline": true,
+        "prompt": "iris"
+      },
+      "ear_prompt": {
+        "type": "STRING",
+        "required": true,
+        "multiline": true,
+        "prompt": "ear"
+      },
+      "lid_prompt": {
+        "type": "STRING",
+        "required": true,
+        "multiline": true,
+        "prompt": "eyelid"
+      },
+      "calibration_prompt": {
+        "type": "STRING",
+        "required": true,
+        "multiline": true,
+        "prompt": "irisCalibration"
+      },
+      "closed_prompt": {
+        "type": "STRING",
+        "required": true,
+        "multiline": true,
+        "prompt": "closed"
+      },
+      "iris": {
+        "type": "IMAGE",
+        "required": false
+      },
+      "ear": {
+        "type": "IMAGE",
+        "required": false
+      },
+      "eyelidL": {
+        "type": "IMAGE",
+        "required": false
+      },
+      "eyelidR": {
+        "type": "IMAGE",
+        "required": false
+      },
+      "closed": {
+        "type": "IMAGE",
+        "required": false
+      },
+      "irisCalibration": {
+        "type": "IMAGE",
+        "required": false
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KF_ROLE_DRAFT",
+        "label": "materials"
+      },
+      "1": {
+        "type": "IMAGE",
+        "label": "local_drafts"
+      },
+      "2": {
+        "type": "IMAGE",
+        "label": "artwork"
+      }
+    },
+    "sink": false
+  },
+  "KFCBody": {
+    "title": "身体标点与全身四视图",
+    "package": "koiforge_character",
+    "category": "KoiForge/角色子素材",
+    "description": "",
+    "inputs": {
+      "role": {
+        "type": "KF_ROLE_DRAFT",
+        "required": true
+      },
+      "points_json": {
+        "type": "STRING",
+        "required": true,
+        "default": "",
+        "multiline": true
+      },
+      "garment_json": {
+        "type": "STRING",
+        "required": true,
+        "default": "",
+        "multiline": true
+      },
+      "views_prompt": {
+        "type": "STRING",
+        "required": true,
+        "multiline": true,
+        "prompt": "bodyQuad"
+      },
+      "bodyQuad": {
+        "type": "IMAGE",
+        "required": false
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KF_ROLE_DRAFT",
+        "label": "materials"
+      },
+      "1": {
+        "type": "IMAGE",
+        "label": "preview"
+      }
+    },
+    "sink": false
+  },
+  "KFCHair": {
+    "title": "头发灰模与彩色四视图",
+    "package": "koiforge_character",
+    "category": "KoiForge/角色子素材",
+    "description": "",
+    "inputs": {
+      "base": {
+        "type": "KF_ROLE_DRAFT",
+        "required": true
+      },
+      "include": {
+        "type": "BOOLEAN",
+        "required": true,
+        "default": true
+      },
+      "gray_prompt": {
+        "type": "STRING",
+        "required": true,
+        "multiline": true,
+        "prompt": "hair.quad"
+      },
+      "color_prompt": {
+        "type": "STRING",
+        "required": true,
+        "multiline": true,
+        "prompt": "hair.color"
+      },
+      "gray_sheet": {
+        "type": "IMAGE",
+        "required": false
+      },
+      "color_sheet": {
+        "type": "IMAGE",
+        "required": false
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KF_ROLE_DRAFT",
+        "label": "materials"
+      },
+      "1": {
+        "type": "IMAGE",
+        "label": "preview"
+      }
+    },
+    "sink": false
+  },
+  "KFCTop": {
+    "title": "上装灰模与彩色四视图",
+    "package": "koiforge_character",
+    "category": "KoiForge/角色子素材",
+    "description": "",
+    "inputs": {
+      "base": {
+        "type": "KF_ROLE_DRAFT",
+        "required": true
+      },
+      "include": {
+        "type": "BOOLEAN",
+        "required": true,
+        "default": true
+      },
+      "gray_prompt": {
+        "type": "STRING",
+        "required": true,
+        "multiline": true,
+        "prompt": "top.quad"
+      },
+      "color_prompt": {
+        "type": "STRING",
+        "required": true,
+        "multiline": true,
+        "prompt": "top.color"
+      },
+      "gray_sheet": {
+        "type": "IMAGE",
+        "required": false
+      },
+      "color_sheet": {
+        "type": "IMAGE",
+        "required": false
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KF_ROLE_DRAFT",
+        "label": "materials"
+      },
+      "1": {
+        "type": "IMAGE",
+        "label": "preview"
+      }
+    },
+    "sink": false
+  },
+  "KFCBottom": {
+    "title": "下装灰模与彩色四视图",
+    "package": "koiforge_character",
+    "category": "KoiForge/角色子素材",
+    "description": "",
+    "inputs": {
+      "base": {
+        "type": "KF_ROLE_DRAFT",
+        "required": true
+      },
+      "include": {
+        "type": "BOOLEAN",
+        "required": true,
+        "default": true
+      },
+      "gray_prompt": {
+        "type": "STRING",
+        "required": true,
+        "multiline": true,
+        "prompt": "bottom.quad"
+      },
+      "color_prompt": {
+        "type": "STRING",
+        "required": true,
+        "multiline": true,
+        "prompt": "bottom.color"
+      },
+      "gray_sheet": {
+        "type": "IMAGE",
+        "required": false
+      },
+      "color_sheet": {
+        "type": "IMAGE",
+        "required": false
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KF_ROLE_DRAFT",
+        "label": "materials"
+      },
+      "1": {
+        "type": "IMAGE",
+        "label": "preview"
+      }
+    },
+    "sink": false
+  },
+  "KFCFootwear": {
+    "title": "鞋与袜独立裁片",
+    "package": "koiforge_character",
+    "category": "KoiForge/角色子素材",
+    "description": "",
+    "inputs": {
+      "role": {
+        "type": "KF_ROLE_DRAFT",
+        "required": true
+      },
+      "shoe_pct": {
+        "type": "INT",
+        "required": true,
+        "default": 16,
+        "min": 5,
+        "max": 80
+      },
+      "sock_pct": {
+        "type": "INT",
+        "required": true,
+        "default": 53,
+        "min": 10,
+        "max": 100
+      },
+      "shoe": {
+        "type": "IMAGE",
+        "required": false
+      },
+      "sock": {
+        "type": "IMAGE",
+        "required": false
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KF_ROLE_DRAFT",
+        "label": "materials"
+      },
+      "1": {
+        "type": "IMAGE",
+        "label": "preview"
+      }
+    },
+    "sink": false
+  },
+  "KFCPublish": {
+    "title": "保存角色版本与分发",
+    "package": "koiforge_character",
+    "category": "KoiForge/角色子素材",
+    "description": "",
+    "inputs": {
+      "head": {
+        "type": "KF_ROLE_DRAFT",
+        "required": true
+      },
+      "body": {
+        "type": "KF_ROLE_DRAFT",
+        "required": true
+      },
+      "hair": {
+        "type": "KF_ROLE_DRAFT",
+        "required": true
+      },
+      "top": {
+        "type": "KF_ROLE_DRAFT",
+        "required": true
+      },
+      "bottom": {
+        "type": "KF_ROLE_DRAFT",
+        "required": true
+      },
+      "footwear": {
+        "type": "KF_ROLE_DRAFT",
+        "required": true
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "STRING",
+        "label": "manifest"
+      },
+      "1": {
+        "type": "STRING",
+        "label": "status"
+      }
+    },
+    "sink": true
+  },
+  "KFCBaldV2": {
+    "title": "V2 光头参考",
+    "package": "koiforge_combo",
+    "category": "KoiForge/角色子素材/头部",
+    "description": "",
+    "inputs": {
+      "base": {
+        "type": "KF_ROLE_DRAFT",
+        "required": true
+      },
+      "v2_prompt": {
+        "type": "STRING",
+        "required": true,
+        "multiline": true,
+        "prompt": "v2"
+      },
+      "size": {
+        "type": "COMBO",
+        "required": true,
+        "default": "2048x2048",
+        "choices": [
+          "2048x2048",
+          "2304x1728",
+          "1728x2304"
+        ]
+      },
+      "v2_image": {
+        "type": "IMAGE",
+        "required": false
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KF_ROLE_DRAFT",
+        "label": "references"
+      },
+      "1": {
+        "type": "IMAGE",
+        "label": "preview"
+      }
+    },
+    "sink": false
+  },
+  "KFCCrownFusion": {
+    "title": "颅顶保护与额颞融合",
+    "package": "koiforge_combo",
+    "category": "KoiForge/角色子素材/头部",
+    "description": "",
+    "inputs": {
+      "references": {
+        "type": "KF_ROLE_DRAFT",
+        "required": true
+      },
+      "alignment": {
+        "type": "COMBO",
+        "required": true,
+        "default": "角色校准优先",
+        "choices": [
+          "角色校准优先",
+          "自动定位",
+          "手动校准"
+        ]
+      },
+      "strength": {
+        "type": "FLOAT",
+        "required": true,
+        "default": 1.0,
+        "min": 0.0,
+        "max": 1.0,
+        "step": 0.05
+      },
+      "edge_threshold": {
+        "type": "INT",
+        "required": true,
+        "default": 195,
+        "min": 120,
+        "max": 240
+      },
+      "registration_json": {
+        "type": "STRING",
+        "required": true,
+        "default": "",
+        "multiline": true,
+        "tooltip": "手动模式填入 comboSettings.json 中的 registration 对象"
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KF_COMBO_SHAPE",
+        "label": "shape"
+      },
+      "1": {
+        "type": "IMAGE",
+        "label": "bald"
+      }
+    },
+    "sink": false
+  },
+  "KFCFlatLabels": {
+    "title": "五官八色分区与交接",
+    "package": "koiforge_combo",
+    "category": "KoiForge/角色子素材/头部",
+    "description": "",
+    "inputs": {
+      "shape": {
+        "type": "KF_COMBO_SHAPE",
+        "required": true
+      },
+      "reuse_details": {
+        "type": "BOOLEAN",
+        "required": true,
+        "default": true,
+        "tooltip": "仅在原版双图和基础分区匹配时复用已有虹膜、耳朵和眼睑"
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KF_ROLE_DRAFT",
+        "label": "materials"
+      },
+      "1": {
+        "type": "IMAGE",
+        "label": "mask"
+      },
+      "2": {
+        "type": "IMAGE",
+        "label": "preview"
+      }
+    },
+    "sink": false
+  },
+  "KFM0Pair": {
+    "title": "逐项上传 · 角色双输入",
+    "package": "koiforge_m0_upload",
+    "category": "KoiForge/角色子素材/逐项上传",
+    "description": "",
+    "inputs": {
+      "character": {
+        "type": "COMBO",
+        "required": true,
+        "optionsFrom": "characters"
+      },
+      "new_name": {
+        "type": "STRING",
+        "required": true,
+        "default": ""
+      },
+      "mode": {
+        "type": "COMBO",
+        "required": true,
+        "default": "离线制作与复用",
+        "choices": [
+          "离线制作与复用",
+          "付费补齐缺图"
+        ]
+      },
+      "model": {
+        "type": "STRING",
+        "required": true,
+        "default": "doubao-seedream-5-0-flash-260915"
+      },
+      "max_requests": {
+        "type": "INT",
+        "required": true,
+        "default": 0,
+        "min": 0,
+        "max": 24
+      },
+      "batch": {
+        "type": "STRING",
+        "required": true,
+        "default": "",
+        "tooltip": "仅付费模式使用。每批次对应独立限额，相同请求不重试。"
+      },
+      "include_history": {
+        "type": "BOOLEAN",
+        "required": true,
+        "default": true,
+        "tooltip": "附带旧版参考，不参与拟合或生成"
+      },
+      "正面头像": {
+        "type": "STRING",
+        "required": true,
+        "default": "",
+        "placeholder": "上传原图"
+      },
+      "全身 T-Pose": {
+        "type": "STRING",
+        "required": true,
+        "default": "",
+        "placeholder": "上传原图"
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KF_ROLE_DRAFT",
+        "label": "materials"
+      },
+      "1": {
+        "type": "IMAGE",
+        "label": "preview"
+      }
+    },
+    "sink": false
+  },
+  "KFM0Head": {
+    "title": "逐项上传 · 光头与分区",
+    "package": "koiforge_m0_upload",
+    "category": "KoiForge/角色子素材/逐项上传",
+    "description": "",
+    "inputs": {
+      "role": {
+        "type": "KF_ROLE_DRAFT",
+        "required": true
+      },
+      "bald_prompt": {
+        "type": "STRING",
+        "required": true,
+        "multiline": true,
+        "prompt": "bald"
+      },
+      "mask_prompt": {
+        "type": "STRING",
+        "required": true,
+        "multiline": true,
+        "prompt": "mask"
+      },
+      "成品光头": {
+        "type": "STRING",
+        "required": true,
+        "default": "",
+        "placeholder": "上传原图"
+      },
+      "五官分区": {
+        "type": "STRING",
+        "required": true,
+        "default": "",
+        "placeholder": "上传原图"
+      },
+      "续作版本": {
+        "type": "STRING",
+        "required": true,
+        "default": "最新未完成",
+        "tooltip": "分模块 01 自动接续同原图的最新未完成版本。可填 v001 或 关闭。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KF_ROLE_DRAFT",
+        "label": "materials"
+      },
+      "1": {
+        "type": "IMAGE",
+        "label": "preview"
+      }
+    },
+    "sink": false
+  },
+  "KFM0V2": {
+    "title": "逐项上传 · V2 参考",
+    "package": "koiforge_m0_upload",
+    "category": "KoiForge/角色子素材/逐项上传",
+    "description": "",
+    "inputs": {
+      "base": {
+        "type": "KF_ROLE_DRAFT",
+        "required": true
+      },
+      "v2_prompt": {
+        "type": "STRING",
+        "required": true,
+        "multiline": true,
+        "prompt": "v2"
+      },
+      "size": {
+        "type": "COMBO",
+        "required": true,
+        "default": "2048x2048",
+        "choices": [
+          "2048x2048",
+          "2304x1728",
+          "1728x2304"
+        ]
+      },
+      "V2 参考图": {
+        "type": "STRING",
+        "required": true,
+        "default": "",
+        "placeholder": "上传原图"
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KF_ROLE_DRAFT",
+        "label": "references"
+      },
+      "1": {
+        "type": "IMAGE",
+        "label": "preview"
+      }
+    },
+    "sink": false
+  },
+  "KFM0Fusion": {
+    "title": "逐项上传 · 按需融合",
+    "package": "koiforge_m0_upload",
+    "category": "KoiForge/角色子素材/头部",
+    "description": "",
+    "inputs": {
+      "references": {
+        "type": "KF_ROLE_DRAFT",
+        "required": true
+      },
+      "alignment": {
+        "type": "COMBO",
+        "required": true,
+        "default": "角色校准优先",
+        "choices": [
+          "角色校准优先",
+          "自动定位",
+          "手动校准"
+        ]
+      },
+      "strength": {
+        "type": "FLOAT",
+        "required": true,
+        "default": 1.0,
+        "min": 0.0,
+        "max": 1.0,
+        "step": 0.05
+      },
+      "edge_threshold": {
+        "type": "INT",
+        "required": true,
+        "default": 195,
+        "min": 120,
+        "max": 240
+      },
+      "registration_json": {
+        "type": "STRING",
+        "required": true,
+        "default": "",
+        "multiline": true,
+        "tooltip": "手动模式填入 comboSettings.json 中的 registration 对象"
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KF_COMBO_SHAPE",
+        "label": "shape"
+      },
+      "1": {
+        "type": "IMAGE",
+        "label": "bald"
+      }
+    },
+    "sink": false
+  },
+  "KFM0Labels": {
+    "title": "逐项上传 · 按需分区",
+    "package": "koiforge_m0_upload",
+    "category": "KoiForge/角色子素材/头部",
+    "description": "",
+    "inputs": {
+      "shape": {
+        "type": "KF_COMBO_SHAPE",
+        "required": true
+      },
+      "reuse_details": {
+        "type": "BOOLEAN",
+        "required": true,
+        "default": true,
+        "tooltip": "仅在原版双图和基础分区匹配时复用已有虹膜、耳朵和眼睑"
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KF_ROLE_DRAFT",
+        "label": "materials"
+      },
+      "1": {
+        "type": "IMAGE",
+        "label": "mask"
+      },
+      "2": {
+        "type": "IMAGE",
+        "label": "preview"
+      }
+    },
+    "sink": false
+  },
+  "KFM0Detail": {
+    "title": "逐项上传 · 局部贴图",
+    "package": "koiforge_m0_upload",
+    "category": "KoiForge/角色子素材/逐项上传",
+    "description": "",
+    "inputs": {
+      "head": {
+        "type": "KF_ROLE_DRAFT",
+        "required": true
+      },
+      "iris_type": {
+        "type": "COMBO",
+        "required": true,
+        "default": "单虹膜",
+        "choices": [
+          "单虹膜",
+          "双眼校准"
+        ]
+      },
+      "prepare_closed": {
+        "type": "BOOLEAN",
+        "required": true,
+        "default": false
+      },
+      "ear_draft": {
+        "type": "BOOLEAN",
+        "required": true,
+        "default": true
+      },
+      "iris_prompt": {
+        "type": "STRING",
+        "required": true,
+        "multiline": true,
+        "prompt": "iris"
+      },
+      "ear_prompt": {
+        "type": "STRING",
+        "required": true,
+        "multiline": true,
+        "prompt": "ear"
+      },
+      "lid_prompt": {
+        "type": "STRING",
+        "required": true,
+        "multiline": true,
+        "prompt": "eyelid"
+      },
+      "calibration_prompt": {
+        "type": "STRING",
+        "required": true,
+        "multiline": true,
+        "prompt": "irisCalibration"
+      },
+      "closed_prompt": {
+        "type": "STRING",
+        "required": true,
+        "multiline": true,
+        "prompt": "closed"
+      },
+      "单虹膜": {
+        "type": "STRING",
+        "required": true,
+        "default": "",
+        "placeholder": "上传原图"
+      },
+      "双眼校准": {
+        "type": "STRING",
+        "required": true,
+        "default": "",
+        "placeholder": "上传原图"
+      },
+      "侧耳": {
+        "type": "STRING",
+        "required": true,
+        "default": "",
+        "placeholder": "上传原图"
+      },
+      "左下眼睑": {
+        "type": "STRING",
+        "required": true,
+        "default": "",
+        "placeholder": "上传原图"
+      },
+      "右下眼睑": {
+        "type": "STRING",
+        "required": true,
+        "default": "",
+        "placeholder": "上传原图"
+      },
+      "闭眼图": {
+        "type": "STRING",
+        "required": true,
+        "default": "",
+        "placeholder": "上传原图"
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KF_ROLE_DRAFT",
+        "label": "materials"
+      },
+      "1": {
+        "type": "IMAGE",
+        "label": "local_drafts"
+      },
+      "2": {
+        "type": "IMAGE",
+        "label": "artwork"
+      }
+    },
+    "sink": false
+  },
+  "KFM0Body": {
+    "title": "逐项上传 · 身体四视图",
+    "package": "koiforge_m0_upload",
+    "category": "KoiForge/角色子素材/逐项上传",
+    "description": "",
+    "inputs": {
+      "role": {
+        "type": "KF_ROLE_DRAFT",
+        "required": true
+      },
+      "points_json": {
+        "type": "STRING",
+        "required": true,
+        "default": "",
+        "multiline": true
+      },
+      "garment_json": {
+        "type": "STRING",
+        "required": true,
+        "default": "",
+        "multiline": true
+      },
+      "views_prompt": {
+        "type": "STRING",
+        "required": true,
+        "multiline": true,
+        "prompt": "bodyQuad"
+      },
+      "全身四视图": {
+        "type": "STRING",
+        "required": true,
+        "default": "",
+        "placeholder": "上传原图"
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KF_ROLE_DRAFT",
+        "label": "materials"
+      },
+      "1": {
+        "type": "IMAGE",
+        "label": "preview"
+      }
+    },
+    "sink": false
+  },
+  "KFM0Hair": {
+    "title": "逐项上传 · 头发",
+    "package": "koiforge_m0_upload",
+    "category": "KoiForge/角色子素材/逐项上传",
+    "description": "",
+    "inputs": {
+      "base": {
+        "type": "KF_ROLE_DRAFT",
+        "required": true
+      },
+      "include": {
+        "type": "BOOLEAN",
+        "required": true,
+        "default": true
+      },
+      "gray_prompt": {
+        "type": "STRING",
+        "required": true,
+        "multiline": true,
+        "prompt": "hair.quad"
+      },
+      "color_prompt": {
+        "type": "STRING",
+        "required": true,
+        "multiline": true,
+        "prompt": "hair.color"
+      },
+      "灰模四视图": {
+        "type": "STRING",
+        "required": true,
+        "default": "",
+        "placeholder": "上传原图"
+      },
+      "彩色四视图": {
+        "type": "STRING",
+        "required": true,
+        "default": "",
+        "placeholder": "上传原图"
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KF_ROLE_DRAFT",
+        "label": "materials"
+      },
+      "1": {
+        "type": "IMAGE",
+        "label": "preview"
+      }
+    },
+    "sink": false
+  },
+  "KFM0Top": {
+    "title": "逐项上传 · 上装",
+    "package": "koiforge_m0_upload",
+    "category": "KoiForge/角色子素材/逐项上传",
+    "description": "",
+    "inputs": {
+      "base": {
+        "type": "KF_ROLE_DRAFT",
+        "required": true
+      },
+      "include": {
+        "type": "BOOLEAN",
+        "required": true,
+        "default": true
+      },
+      "gray_prompt": {
+        "type": "STRING",
+        "required": true,
+        "multiline": true,
+        "prompt": "top.quad"
+      },
+      "color_prompt": {
+        "type": "STRING",
+        "required": true,
+        "multiline": true,
+        "prompt": "top.color"
+      },
+      "灰模四视图": {
+        "type": "STRING",
+        "required": true,
+        "default": "",
+        "placeholder": "上传原图"
+      },
+      "彩色四视图": {
+        "type": "STRING",
+        "required": true,
+        "default": "",
+        "placeholder": "上传原图"
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KF_ROLE_DRAFT",
+        "label": "materials"
+      },
+      "1": {
+        "type": "IMAGE",
+        "label": "preview"
+      }
+    },
+    "sink": false
+  },
+  "KFM0Bottom": {
+    "title": "逐项上传 · 下装",
+    "package": "koiforge_m0_upload",
+    "category": "KoiForge/角色子素材/逐项上传",
+    "description": "",
+    "inputs": {
+      "base": {
+        "type": "KF_ROLE_DRAFT",
+        "required": true
+      },
+      "include": {
+        "type": "BOOLEAN",
+        "required": true,
+        "default": true
+      },
+      "gray_prompt": {
+        "type": "STRING",
+        "required": true,
+        "multiline": true,
+        "prompt": "bottom.quad"
+      },
+      "color_prompt": {
+        "type": "STRING",
+        "required": true,
+        "multiline": true,
+        "prompt": "bottom.color"
+      },
+      "灰模四视图": {
+        "type": "STRING",
+        "required": true,
+        "default": "",
+        "placeholder": "上传原图"
+      },
+      "彩色四视图": {
+        "type": "STRING",
+        "required": true,
+        "default": "",
+        "placeholder": "上传原图"
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KF_ROLE_DRAFT",
+        "label": "materials"
+      },
+      "1": {
+        "type": "IMAGE",
+        "label": "preview"
+      }
+    },
+    "sink": false
+  },
+  "KFM0Footwear": {
+    "title": "逐项上传 · 鞋袜",
+    "package": "koiforge_m0_upload",
+    "category": "KoiForge/角色子素材/逐项上传",
+    "description": "",
+    "inputs": {
+      "role": {
+        "type": "KF_ROLE_DRAFT",
+        "required": true
+      },
+      "shoe_pct": {
+        "type": "INT",
+        "required": true,
+        "default": 16,
+        "min": 5,
+        "max": 80
+      },
+      "sock_pct": {
+        "type": "INT",
+        "required": true,
+        "default": 53,
+        "min": 10,
+        "max": 100
+      },
+      "鞋子": {
+        "type": "STRING",
+        "required": true,
+        "default": "",
+        "placeholder": "上传原图"
+      },
+      "袜子": {
+        "type": "STRING",
+        "required": true,
+        "default": "",
+        "placeholder": "上传原图"
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KF_ROLE_DRAFT",
+        "label": "materials"
+      },
+      "1": {
+        "type": "IMAGE",
+        "label": "preview"
+      }
+    },
+    "sink": false
+  },
+  "KFM0Source": {
+    "title": "读取角色与生成设置",
+    "package": "koiforge_m0_upload",
+    "category": "KoiForge/角色子素材/分模块",
+    "description": "",
+    "inputs": {
+      "角色": {
+        "type": "STRING",
+        "required": true,
+        "default": "示例角色",
+        "tooltip": "填写角色名称"
+      },
+      "原图版本": {
+        "type": "STRING",
+        "required": true,
+        "default": "最新",
+        "tooltip": "最新、v001 或 角色库。未保存原图时自动用角色库"
+      },
+      "mode": {
+        "type": "COMBO",
+        "required": true,
+        "default": "离线制作与复用",
+        "choices": [
+          "离线制作与复用",
+          "付费补齐缺图"
+        ]
+      },
+      "max_requests": {
+        "type": "INT",
+        "required": true,
+        "default": 0,
+        "min": 0,
+        "max": 24
+      },
+      "batch": {
+        "type": "STRING",
+        "required": true,
+        "default": "",
+        "tooltip": "仅付费模式使用。每批次对应独立限额，相同请求不重试。"
+      },
+      "model": {
+        "type": "STRING",
+        "required": true,
+        "default": "doubao-seedream-5-0-flash-260915"
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KF_ROLE_DRAFT",
+        "label": "原图"
+      }
+    },
+    "sink": false
+  },
+  "KFM0Upstream": {
+    "title": "读取上游版本",
+    "package": "koiforge_m0_upload",
+    "category": "KoiForge/角色子素材/分模块",
+    "description": "",
+    "inputs": {
+      "原图": {
+        "type": "KF_ROLE_DRAFT",
+        "required": true
+      },
+      "模块": {
+        "type": "COMBO",
+        "required": true,
+        "default": "光头分区",
+        "choices": [
+          "光头分区",
+          "身体"
+        ]
+      },
+      "版本": {
+        "type": "STRING",
+        "required": true,
+        "default": "最新",
+        "tooltip": "最新或 v001 等固定版本"
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KF_ROLE_DRAFT",
+        "label": "上游素材"
+      }
+    },
+    "sink": false
+  },
+  "KFM0ModuleSave": {
+    "title": "保存模块版本",
+    "package": "koiforge_m0_upload",
+    "category": "KoiForge/角色子素材/分模块",
+    "description": "",
+    "inputs": {
+      "素材": {
+        "type": "KF_ROLE_DRAFT",
+        "required": true
+      },
+      "模块": {
+        "type": "COMBO",
+        "required": true,
+        "default": "原图",
+        "choices": [
+          "原图",
+          "光头分区",
+          "五官",
+          "身体",
+          "头发",
+          "上装",
+          "下装",
+          "鞋袜"
+        ]
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "STRING",
+        "label": "模块版本和缺项"
+      }
+    },
+    "sink": true
+  },
+  "KFM0Merge": {
+    "title": "汇总并发布角色版本",
+    "package": "koiforge_m0_upload",
+    "category": "KoiForge/角色子素材/分模块",
+    "description": "",
+    "inputs": {
+      "角色": {
+        "type": "STRING",
+        "required": true,
+        "default": "示例角色",
+        "tooltip": "填写角色名称"
+      },
+      "原图版本": {
+        "type": "STRING",
+        "required": true,
+        "default": "最新",
+        "tooltip": "最新、v001 或 角色库。未保存原图时自动用角色库"
+      },
+      "光头分区": {
+        "type": "STRING",
+        "required": true,
+        "default": "最新",
+        "tooltip": "最新、跳过，或输入 v001 等固定版本"
+      },
+      "五官": {
+        "type": "STRING",
+        "required": true,
+        "default": "最新",
+        "tooltip": "最新、跳过，或输入 v001 等固定版本"
+      },
+      "身体": {
+        "type": "STRING",
+        "required": true,
+        "default": "最新",
+        "tooltip": "最新、跳过，或输入 v001 等固定版本"
+      },
+      "头发": {
+        "type": "STRING",
+        "required": true,
+        "default": "最新",
+        "tooltip": "最新、跳过，或输入 v001 等固定版本"
+      },
+      "上装": {
+        "type": "STRING",
+        "required": true,
+        "default": "最新",
+        "tooltip": "最新、跳过，或输入 v001 等固定版本"
+      },
+      "下装": {
+        "type": "STRING",
+        "required": true,
+        "default": "最新",
+        "tooltip": "最新、跳过，或输入 v001 等固定版本"
+      },
+      "鞋袜": {
+        "type": "STRING",
+        "required": true,
+        "default": "最新",
+        "tooltip": "最新、跳过，或输入 v001 等固定版本"
+      },
+      "造型": {
+        "type": "STRING",
+        "required": true,
+        "default": "",
+        "tooltip": "从角色资产页打开时带入造型"
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "STRING",
+        "label": "发布清单"
+      },
+      "1": {
+        "type": "STRING",
+        "label": "汇总明细"
+      }
+    },
+    "sink": true
+  },
+  "KFKkmMaterials": {
+    "title": "KKM 01 素材与原版预检",
+    "package": "koiforge_kkm",
+    "category": "KoiForge/KKM",
+    "description": "",
+    "inputs": {
+      "character": {
+        "type": "COMBO",
+        "required": true,
+        "optionsFrom": "legacy"
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KKM_MATERIAL",
+        "label": "assets"
+      },
+      "1": {
+        "type": "IMAGE",
+        "label": "pair"
+      },
+      "2": {
+        "type": "IMAGE",
+        "label": "guides"
+      },
+      "3": {
+        "type": "STRING",
+        "label": "notes"
+      }
+    },
+    "sink": false
+  },
+  "KFKkmNativeFit": {
+    "title": "KKM 02 原生滑杆拟合",
+    "package": "koiforge_kkm",
+    "category": "KoiForge/KKM",
+    "description": "",
+    "inputs": {
+      "assets": {
+        "type": "KKM_MATERIAL",
+        "required": true
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KKM_SHAPE",
+        "label": "fit"
+      },
+      "1": {
+        "type": "IMAGE",
+        "label": "guides"
+      },
+      "2": {
+        "type": "IMAGE",
+        "label": "model"
+      },
+      "3": {
+        "type": "STRING",
+        "label": "sliders"
+      }
+    },
+    "sink": false
+  },
+  "KFKkmFinish": {
+    "title": "KKM 03 原生眉睫、表情与贴图",
+    "package": "koiforge_kkm",
+    "category": "KoiForge/KKM",
+    "description": "",
+    "inputs": {
+      "fit": {
+        "type": "KKM_SHAPE",
+        "required": true
+      },
+      "quality": {
+        "type": "COMBO",
+        "required": true,
+        "default": "standard",
+        "choices": [
+          "standard",
+          "relaxed",
+          "strict"
+        ]
+      },
+      "mode": {
+        "type": "COMBO",
+        "required": true,
+        "default": "complete",
+        "choices": [
+          "complete",
+          "texture"
+        ]
+      },
+      "iris": {
+        "type": "COMBO",
+        "required": true,
+        "default": "single",
+        "choices": [
+          "single",
+          "pair"
+        ]
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "IMAGE",
+        "label": "expression"
+      },
+      "1": {
+        "type": "IMAGE",
+        "label": "oblique"
+      },
+      "2": {
+        "type": "IMAGE",
+        "label": "mouth"
+      },
+      "3": {
+        "type": "STRING",
+        "label": "model"
+      }
+    },
+    "sink": true
+  },
+  "KFDualFit": {
+    "title": "03  脸耳分开拟合",
+    "package": "koiforge_kkm_dual",
+    "category": "KoiForge/KKM 2 · 原生头部",
+    "description": "先用 K0.1 约束求解 29 项，再锁定脸型，仅用带耳分区求解 47、50、51。",
+    "inputs": {
+      "ready": {
+        "type": "KK2_READY",
+        "required": true
+      },
+      "original": {
+        "type": "KK2_READY",
+        "required": true
+      },
+      "strength": {
+        "type": "FLOAT",
+        "required": true,
+        "default": 1.5,
+        "min": 0.1,
+        "max": 3.0,
+        "step": 0.1
+      },
+      "jaw_guard": {
+        "type": "FLOAT",
+        "required": true,
+        "default": 12.0,
+        "min": 0.0,
+        "max": 24.0,
+        "step": 0.5
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KK2_FIT",
+        "label": "fit"
+      },
+      "1": {
+        "type": "IMAGE",
+        "label": "views"
+      },
+      "2": {
+        "type": "IMAGE",
+        "label": "guides"
+      },
+      "3": {
+        "type": "STRING",
+        "label": "sliders_json"
+      },
+      "4": {
+        "type": "STRING",
+        "label": "parameters"
+      },
+      "5": {
+        "type": "STRING",
+        "label": "blend"
+      },
+      "6": {
+        "type": "STRING",
+        "label": "dual_summary"
+      },
+      "7": {
+        "type": "STRING",
+        "label": "dual_report"
+      }
+    },
+    "sink": false
+  },
+  "KFDualColor": {
+    "title": "03b  耳部贴图采样",
+    "package": "koiforge_kkm_dual",
+    "category": "KoiForge/KKM 2 · 原生头部",
+    "description": "在原生拟合结束后，为贴图附加原始耳部采样区。灰模、滑杆及变形矩阵逐字节保持。",
+    "inputs": {
+      "fit": {
+        "type": "KK2_FIT",
+        "required": true
+      },
+      "original": {
+        "type": "KK2_READY",
+        "required": true
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KK2_FIT",
+        "label": "fit"
+      }
+    },
+    "sink": false
+  },
+  "KFEarlessCheck": {
+    "title": "02b  去耳分色与原生预检",
+    "package": "koiforge_kkm_earless",
+    "category": "KoiForge/KKM 2 · 原生头部",
+    "description": "仅将原生色板判定为耳朵的像素设为白底。原生预检负责清理残缘。",
+    "inputs": {
+      "original": {
+        "type": "KK2_READY",
+        "required": true
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KK2_READY",
+        "label": "ready"
+      },
+      "1": {
+        "type": "IMAGE",
+        "label": "earless"
+      },
+      "2": {
+        "type": "IMAGE",
+        "label": "ears"
+      },
+      "3": {
+        "type": "STRING",
+        "label": "info"
+      }
+    },
+    "sink": false
+  },
+  "KFEarColorSource": {
+    "title": "03b  仅贴图读取原耳色",
+    "package": "koiforge_kkm_earless",
+    "category": "KoiForge/KKM 2 · 原生头部",
+    "description": "在原生拟合结束后，为贴图附加原始耳部采样区。灰模、滑杆及变形矩阵逐字节保持。",
+    "inputs": {
+      "fit": {
+        "type": "KK2_FIT",
+        "required": true
+      },
+      "original": {
+        "type": "KK2_READY",
+        "required": true
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KK2_FIT",
+        "label": "fit"
+      }
+    },
+    "sink": false
+  },
+  "KFRegionTexture": {
+    "title": "04  独立贴合上睫毛 · 贴图与表情",
+    "package": "koiforge_kkm_region",
+    "category": "KoiForge/KKM 2 · 原生头部",
+    "description": "单独调整上睫毛开闭深度和根部覆盖并重放眨眼。其余眉睫、虹膜与表情继续走 KKM 原生流程。",
+    "inputs": {
+      "fit": {
+        "type": "KK2_FIT",
+        "required": true
+      },
+      "quality": {
+        "type": "COMBO",
+        "required": true,
+        "default": "standard",
+        "choices": [
+          "standard",
+          "relaxed",
+          "strict"
+        ]
+      },
+      "iris_mode": {
+        "type": "COMBO",
+        "required": true,
+        "default": "自动",
+        "choices": [
+          "自动",
+          "单虹膜",
+          "双眼校准"
+        ]
+      },
+      "iris": {
+        "type": "IMAGE",
+        "required": false
+      },
+      "irisCalibration": {
+        "type": "IMAGE",
+        "required": false
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KK2_TEXTURE",
+        "label": "texture"
+      },
+      "1": {
+        "type": "IMAGE",
+        "label": "eyes"
+      },
+      "2": {
+        "type": "IMAGE",
+        "label": "mouth"
+      },
+      "3": {
+        "type": "STRING",
+        "label": "blend"
+      },
+      "4": {
+        "type": "STRING",
+        "label": "report"
+      }
+    },
+    "sink": false
+  },
+  "KFRegionFit": {
+    "title": "03  实测下颌 · 脸耳分开拟合",
+    "package": "koiforge_kkm_region",
+    "category": "KoiForge/KKM 2 · 原生头部",
+    "description": "以去耳分区实测的下颌左右轮廓约束 29 项，再锁定脸型，仅用带耳分区求解 47、50、51。",
+    "inputs": {
+      "ready": {
+        "type": "KK2_READY",
+        "required": true
+      },
+      "original": {
+        "type": "KK2_READY",
+        "required": true
+      },
+      "strength": {
+        "type": "FLOAT",
+        "required": true,
+        "default": 1.5,
+        "min": 0.1,
+        "max": 3.0,
+        "step": 0.1
+      },
+      "jaw_guard": {
+        "type": "FLOAT",
+        "required": true,
+        "default": 12.0,
+        "min": 0.0,
+        "max": 24.0,
+        "step": 0.5
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KK2_FIT",
+        "label": "fit"
+      },
+      "1": {
+        "type": "IMAGE",
+        "label": "views"
+      },
+      "2": {
+        "type": "IMAGE",
+        "label": "guides"
+      },
+      "3": {
+        "type": "STRING",
+        "label": "sliders_json"
+      },
+      "4": {
+        "type": "STRING",
+        "label": "parameters"
+      },
+      "5": {
+        "type": "STRING",
+        "label": "blend"
+      },
+      "6": {
+        "type": "STRING",
+        "label": "dual_summary"
+      },
+      "7": {
+        "type": "STRING",
+        "label": "dual_report"
+      }
+    },
+    "sink": false
+  },
+  "KFRegionColor": {
+    "title": "03b  耳部贴图采样",
+    "package": "koiforge_kkm_region",
+    "category": "KoiForge/KKM 2 · 原生头部",
+    "description": "在原生拟合结束后，为贴图附加原始耳部采样区。灰模、滑杆及变形矩阵逐字节保持。",
+    "inputs": {
+      "fit": {
+        "type": "KK2_FIT",
+        "required": true
+      },
+      "original": {
+        "type": "KK2_READY",
+        "required": true
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KK2_FIT",
+        "label": "fit"
+      }
+    },
+    "sink": false
+  },
+  "KF2Source": {
+    "title": "01  选择角色与素材版本",
+    "package": "koiforge_kkm_v2",
+    "category": "KoiForge/KKM 2 · 原生头部",
+    "description": "M0 发布可使用单张头像或头像与全身图。旧版素材和直接接图需要头像、全身、光头和分色四项。",
+    "inputs": {
+      "selection": {
+        "type": "COMBO",
+        "required": true,
+        "optionsFrom": "published"
+      },
+      "cache": {
+        "type": "COMBO",
+        "required": true,
+        "default": "复用已验证阶段",
+        "choices": [
+          "复用已验证阶段",
+          "全部重新执行"
+        ]
+      },
+      "role_name": {
+        "type": "STRING",
+        "required": true,
+        "default": "新角色"
+      },
+      "manifest": {
+        "type": "STRING",
+        "required": false
+      },
+      "face": {
+        "type": "IMAGE",
+        "required": false
+      },
+      "body": {
+        "type": "IMAGE",
+        "required": false
+      },
+      "bald": {
+        "type": "IMAGE",
+        "required": false
+      },
+      "mask": {
+        "type": "IMAGE",
+        "required": false
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KK2_SOURCE",
+        "label": "source"
+      },
+      "1": {
+        "type": "IMAGE",
+        "label": "face"
+      },
+      "2": {
+        "type": "IMAGE",
+        "label": "body"
+      },
+      "3": {
+        "type": "STRING",
+        "label": "version"
+      }
+    },
+    "sink": false
+  },
+  "KF2Check": {
+    "title": "02  光头与分色预检",
+    "package": "koiforge_kkm_v2",
+    "category": "KoiForge/KKM 2 · 原生头部",
+    "description": "使用原版预检。试换光头和分色时，旧局部贴图自动失效。",
+    "inputs": {
+      "source": {
+        "type": "KK2_SOURCE",
+        "required": true
+      },
+      "bald": {
+        "type": "IMAGE",
+        "required": false
+      },
+      "mask": {
+        "type": "IMAGE",
+        "required": false
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KK2_READY",
+        "label": "ready"
+      },
+      "1": {
+        "type": "IMAGE",
+        "label": "bald"
+      },
+      "2": {
+        "type": "IMAGE",
+        "label": "regions"
+      },
+      "3": {
+        "type": "STRING",
+        "label": "report"
+      }
+    },
+    "sink": false
+  },
+  "KF2Fit": {
+    "title": "03  原生滑杆与灰模",
+    "package": "koiforge_kkm_v2",
+    "category": "KoiForge/KKM 2 · 原生头部",
+    "description": "原生 32 项滑杆求解。保留原版限制与补偿，输出滑杆数值和原始文件。",
+    "inputs": {
+      "ready": {
+        "type": "KK2_READY",
+        "required": true
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KK2_FIT",
+        "label": "fit"
+      },
+      "1": {
+        "type": "IMAGE",
+        "label": "views"
+      },
+      "2": {
+        "type": "IMAGE",
+        "label": "guides"
+      },
+      "3": {
+        "type": "STRING",
+        "label": "sliders_json"
+      },
+      "4": {
+        "type": "STRING",
+        "label": "parameters"
+      },
+      "5": {
+        "type": "STRING",
+        "label": "blend"
+      }
+    },
+    "sink": false
+  },
+  "KF2Texture": {
+    "title": "04  虹膜、眉睫与表情",
+    "package": "koiforge_kkm_v2",
+    "category": "KoiForge/KKM 2 · 原生头部",
+    "description": "按原程序完成虹膜、眉睫、面颊和表情。quality 控制原版眼部反馈精度。",
+    "inputs": {
+      "fit": {
+        "type": "KK2_FIT",
+        "required": true
+      },
+      "quality": {
+        "type": "COMBO",
+        "required": true,
+        "default": "standard",
+        "choices": [
+          "standard",
+          "relaxed",
+          "strict"
+        ]
+      },
+      "iris_mode": {
+        "type": "COMBO",
+        "required": true,
+        "default": "自动",
+        "choices": [
+          "自动",
+          "单虹膜",
+          "双眼校准"
+        ]
+      },
+      "iris": {
+        "type": "IMAGE",
+        "required": false
+      },
+      "irisCalibration": {
+        "type": "IMAGE",
+        "required": false
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KK2_TEXTURE",
+        "label": "texture"
+      },
+      "1": {
+        "type": "IMAGE",
+        "label": "eyes"
+      },
+      "2": {
+        "type": "IMAGE",
+        "label": "mouth"
+      },
+      "3": {
+        "type": "STRING",
+        "label": "blend"
+      },
+      "4": {
+        "type": "STRING",
+        "label": "report"
+      }
+    },
+    "sink": false
+  },
+  "KF2EarDraft": {
+    "title": "05  侧耳底稿",
+    "package": "koiforge_kkm_v2",
+    "category": "KoiForge/KKM 2 · 原生头部",
+    "description": "运行 KKM 侧耳 prepare，输出原始补绘底稿。",
+    "inputs": {
+      "texture": {
+        "type": "KK2_TEXTURE",
+        "required": true
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KK2_EAR_BASE",
+        "label": "ear_draft"
+      },
+      "1": {
+        "type": "IMAGE",
+        "label": "reference"
+      },
+      "2": {
+        "type": "STRING",
+        "label": "report"
+      }
+    },
+    "sink": false
+  },
+  "KF2Ears": {
+    "title": "06  侧耳烘焙",
+    "package": "koiforge_kkm_v2",
+    "category": "KoiForge/KKM 2 · 原生头部",
+    "description": "可替换单张侧耳补绘，或使用原版参考色烘焙。",
+    "inputs": {
+      "ear_draft": {
+        "type": "KK2_EAR_BASE",
+        "required": true
+      },
+      "art_mode": {
+        "type": "COMBO",
+        "required": true,
+        "default": "自动",
+        "choices": [
+          "自动",
+          "使用补绘",
+          "仅参考色"
+        ]
+      },
+      "ear": {
+        "type": "IMAGE",
+        "required": false
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KK2_EARS",
+        "label": "ears"
+      },
+      "1": {
+        "type": "IMAGE",
+        "label": "views"
+      },
+      "2": {
+        "type": "STRING",
+        "label": "blend"
+      },
+      "3": {
+        "type": "STRING",
+        "label": "report"
+      }
+    },
+    "sink": false
+  },
+  "KF2LidDraft": {
+    "title": "07  左右下眼睑底稿",
+    "package": "koiforge_kkm_v2",
+    "category": "KoiForge/KKM 2 · 原生头部",
+    "description": "输出画面左和画面右两份原尺寸下眼睑底稿。",
+    "inputs": {
+      "ears": {
+        "type": "KK2_EARS",
+        "required": true
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KK2_LID_BASE",
+        "label": "lid_draft"
+      },
+      "1": {
+        "type": "IMAGE",
+        "label": "left"
+      },
+      "2": {
+        "type": "IMAGE",
+        "label": "right"
+      },
+      "3": {
+        "type": "STRING",
+        "label": "report"
+      }
+    },
+    "sink": false
+  },
+  "KF2Lids": {
+    "title": "08  下眼睑烘焙",
+    "package": "koiforge_kkm_v2",
+    "category": "KoiForge/KKM 2 · 原生头部",
+    "description": "画面左右支持分别接入补绘图。未接线的侧别使用所选角色的同侧贴图。",
+    "inputs": {
+      "lid_draft": {
+        "type": "KK2_LID_BASE",
+        "required": true
+      },
+      "eyelidL": {
+        "type": "IMAGE",
+        "required": false
+      },
+      "eyelidR": {
+        "type": "IMAGE",
+        "required": false
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KK2_LIDS",
+        "label": "lids"
+      },
+      "1": {
+        "type": "IMAGE",
+        "label": "open"
+      },
+      "2": {
+        "type": "IMAGE",
+        "label": "closed"
+      },
+      "3": {
+        "type": "STRING",
+        "label": "blend"
+      },
+      "4": {
+        "type": "STRING",
+        "label": "report"
+      }
+    },
+    "sink": false
+  },
+  "KF2Output": {
+    "title": "09  选择输出阶段",
+    "package": "koiforge_kkm_v2",
+    "category": "KoiForge/KKM 2 · 原生头部",
+    "description": "选择要生成的阶段，工作台按需计算对应分支。分别输出可直接读取的模型路径、记录与参数。",
+    "inputs": {
+      "target": {
+        "type": "COMBO",
+        "required": true,
+        "default": "完整头部",
+        "choices": [
+          "完整头部",
+          "含侧耳",
+          "眉睫与表情",
+          "原生灰模"
+        ]
+      },
+      "fit": {
+        "type": "KK2_FIT",
+        "required": false
+      },
+      "texture": {
+        "type": "KK2_TEXTURE",
+        "required": false
+      },
+      "ears": {
+        "type": "KK2_EARS",
+        "required": false
+      },
+      "lids": {
+        "type": "KK2_LIDS",
+        "required": false
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "STRING",
+        "label": "blend"
+      },
+      "1": {
+        "type": "STRING",
+        "label": "manifest"
+      },
+      "2": {
+        "type": "STRING",
+        "label": "parameters"
+      },
+      "3": {
+        "type": "STRING",
+        "label": "summary"
+      }
+    },
+    "sink": true
+  },
+  "KF2Inspect": {
+    "title": "10  原生滑杆读数",
+    "package": "koiforge_kkm_v2",
+    "category": "KoiForge/KKM 2 · 原生头部",
+    "description": "查看原生解算值与边界提示。按 KK 编号导出单项浮点值，保持拟合模型不变。",
+    "inputs": {
+      "fit": {
+        "type": "KK2_FIT",
+        "required": true
+      },
+      "slider_id": {
+        "type": "COMBO",
+        "required": true,
+        "default": "0",
+        "choices": [
+          "0",
+          "2",
+          "3",
+          "5",
+          "14",
+          "16",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22",
+          "23",
+          "24",
+          "25",
+          "26",
+          "27",
+          "28",
+          "29",
+          "30",
+          "31",
+          "33",
+          "34",
+          "35",
+          "36",
+          "37",
+          "39",
+          "41",
+          "42",
+          "46",
+          "47",
+          "50",
+          "51"
+        ]
+      },
+      "decimals": {
+        "type": "INT",
+        "required": true,
+        "default": 4,
+        "min": 2,
+        "max": 8
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "STRING",
+        "label": "table"
+      },
+      "1": {
+        "type": "FLOAT",
+        "label": "value"
+      },
+      "2": {
+        "type": "FLOAT",
+        "label": "rest"
+      },
+      "3": {
+        "type": "BOOLEAN",
+        "label": "at_limit"
+      }
+    },
+    "sink": false
+  },
+  "KFWidthFit": {
+    "title": "03  脸宽与原生滑杆",
+    "package": "koiforge_kkm_width",
+    "category": "KoiForge/KKM 2 · 原生头部",
+    "description": "用 KK 原生滑杆拟合脸宽。下颌保护以原版为基准，原生基准模式完全绕过新增计算。",
+    "inputs": {
+      "ready": {
+        "type": "KK2_READY",
+        "required": true
+      },
+      "contour": {
+        "type": "COMBO",
+        "required": true,
+        "default": "脸颊约束",
+        "choices": [
+          "脸颊约束",
+          "仅排除耳缘",
+          "原生基准"
+        ]
+      },
+      "strength": {
+        "type": "FLOAT",
+        "required": true,
+        "default": 1.5,
+        "min": 0.1,
+        "max": 3.0,
+        "step": 0.1,
+        "tooltip": "脸颊约束权重，仅第一种模式生效"
+      },
+      "jaw_guard": {
+        "type": "FLOAT",
+        "required": true,
+        "default": 12.0,
+        "min": 0.0,
+        "max": 24.0,
+        "step": 0.5,
+        "tooltip": "下颌保护权重，0 关闭保护"
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "KK2_FIT",
+        "label": "fit"
+      },
+      "1": {
+        "type": "IMAGE",
+        "label": "views"
+      },
+      "2": {
+        "type": "IMAGE",
+        "label": "guides"
+      },
+      "3": {
+        "type": "STRING",
+        "label": "sliders_json"
+      },
+      "4": {
+        "type": "STRING",
+        "label": "parameters"
+      },
+      "5": {
+        "type": "STRING",
+        "label": "blend"
+      },
+      "6": {
+        "type": "STRING",
+        "label": "width_summary"
+      },
+      "7": {
+        "type": "STRING",
+        "label": "width_report"
+      }
+    },
+    "sink": false
+  }
+}

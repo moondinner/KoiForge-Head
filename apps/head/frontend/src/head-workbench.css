@@ -1,0 +1,92 @@
+#role-studio .hw-setup,#role-studio .hw-result{display:flex;flex-direction:column;gap:14px;min-width:0}
+#role-studio .hw-title{font-size:18px;margin-left:7px}
+@media(min-width:1060px){
+  #role-studio.hw-desk .rs-roles{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+#role-studio .hw-page,#role-studio .hw-material,#role-studio .rs-versions{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap)}
+#role-studio .hw-page{width:min(1600px,100%);margin:auto;padding:clamp(14px,2.6vh,28px) var(--space)}
+#role-studio .hw-page .rs-heading{justify-content:start;gap:14px}
+#role-studio .hw-page .rs-look{margin-bottom:0;max-width:100%}
+#role-studio .hw-page .rs-look select{width:clamp(145px,14vw,235px);min-height:42px}
+#role-studio .hw-layout{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);
+  align-items:stretch;background:var(--paper);border:1px solid var(--rule);border-radius:14px
+}
+#role-studio .hw-reference{display:flex;flex-direction:column;gap:14px;min-width:0;padding:var(--gap)}
+#role-studio .hw-reference .rs-row{min-height:38px}
+#role-studio .hw-reference button{
+  width:100%;height:clamp(300px,46dvh,540px);padding:0;overflow:hidden;cursor:zoom-in
+}
+#role-studio .hw-reference .hw-add{background:var(--ice);flex-direction:column;color:var(--green);cursor:pointer}
+#role-studio .hw-add svg{width:30px;height:30px}
+#role-studio .hw-maker{
+  display:grid;grid-template-columns:minmax(0,1fr) clamp(322px,26vw,400px);min-width:0;
+}
+#role-studio .hw-maker .hw-setup{
+  grid-column:2;grid-row:1;gap:16px;border-left:1px solid var(--rule);padding:var(--gap)
+}
+#role-studio .hw-setup>.rs-row:first-child{min-height:38px}
+#role-studio .hw-maker .rs-head-pins{grid-template-columns:minmax(0,1fr);gap:0}
+#role-studio .hw-maker .rs-head-pins button{
+  border:0;border-top:1px solid var(--rule);border-radius:0;background:none;padding:12px 4px
+}
+#role-studio .hw-maker .rs-head-pins button:last-child{border-bottom:1px solid var(--rule)}
+#role-studio .hw-maker .rs-head-pins button:hover{background:var(--ice)}
+#role-studio .hw-maker .rs-head-pins .rs-media{background:var(--ice);width:clamp(54px,4.7vw,76px)}
+#role-studio .hw-maker .rs-head-pins small{margin-top:3px}
+#role-studio .hw-maker .hw-setup>p:not([role]){color:var(--dim)}
+#role-studio .hw-maker .rs-head-actions{gap:8px}
+#role-studio .hw-maker .rs-head-actions button{flex:1;padding-inline:5px;min-height:44px}
+#role-studio .hw-maker .hw-result{grid-column:1;grid-row:1;background:#f7faf9;padding:var(--gap)}
+#role-studio .hw-maker .hw-result>.rs-controls{justify-content:center}
+#role-studio .hw-result .rs-blank{flex:1;text-align:center}
+#role-studio .hw-maker .rs-head-output{display:grid;grid-template-columns:minmax(0,1fr);border:0;padding:0}
+#role-studio .hw-maker .rs-head-output .rs-media{height:clamp(300px,46dvh,540px);background:transparent}
+#role-studio .hw-maker .rs-head-render+.rs-controls{justify-content:center}
+#role-studio .hw-maker .rs-head-meta{border-top:1px solid var(--rule);padding-top:14px;gap:9px}
+#role-studio .hw-maker .rs-head-meta>small:nth-child(2){grid-column:2;grid-row:1;justify-self:end;align-self:center}
+#role-studio .hw-maker .rs-head-meta>:not(:first-child,small:nth-child(2)){grid-column:1/-1}
+#role-studio .hw-material>nav{border-bottom:1px solid var(--rule);padding-bottom:var(--gap)}
+#role-studio .hw-material>nav button:first-child{margin-right:12px}
+#role-studio .hw-material[data-part="00"] .rs-files{grid-template-columns:minmax(0,260px);justify-content:center}
+@media(min-width:940px){
+  #role-studio .hw-material[data-part="00"]:has(.rs-file){
+    grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:start
+  }
+  #role-studio .hw-material[data-part="00"]>:is(nav,.rs-row){grid-column:1/-1}
+  #role-studio .hw-material[data-part="00"] .ms-drop{height:clamp(210px,26vh,280px)}
+}
+@media(max-width:1100px){
+  #role-studio .hw-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+  #role-studio .hw-maker{display:contents}
+  #role-studio .hw-maker .hw-result{grid-column:1/-1;grid-row:2;border-top:1px solid var(--rule);border-radius:0 0 14px 14px}
+  #role-studio .hw-maker .rs-head-meta{width:min(100%,600px);margin:auto}
+  #role-studio .hw-reference button{height:clamp(270px,40vw,450px)}
+}
+@media(max-width:680px){
+  #role-studio.hw-desk .rs-utils{width:100%;justify-content:space-between;flex-wrap:wrap}
+  #role-studio.hw-desk .rs-utils :is(button,a){padding:7px;gap:5px}
+  #role-studio .hw-title{font-size:16px}
+  #role-studio .hw-page .rs-heading{gap:8px}
+  #role-studio .hw-page .rs-look{order:3;width:100%}
+  #role-studio .hw-layout{grid-template-columns:minmax(0,1fr)}
+  #role-studio .hw-reference{flex-direction:row-reverse;align-items:center;padding-block:9px}
+  #role-studio .hw-reference button{width:60px;height:60px}
+  #role-studio .hw-reference .hw-add{font-size:12px;gap:1px}
+  #role-studio .hw-reference .rs-row{flex:1}
+  #role-studio .hw-maker .hw-setup{grid-column:1;grid-row:2;gap:10px;border:0;border-top:1px solid var(--rule)}
+  #role-studio .hw-maker .rs-head-pins{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  #role-studio .hw-maker .rs-head-pins button{border-bottom:1px solid var(--rule);padding:9px 1px;flex-direction:column;text-align:center}
+  #role-studio .hw-maker .rs-head-pins button>svg{display:none}
+  #role-studio .hw-maker .hw-result{grid-row:3}
+  #role-studio .hw-maker .rs-head-output .rs-media{height:min(78vw,48dvh)}
+  #role-studio .hw-maker .rs-head-meta>small:nth-child(2){grid-column:1;grid-row:auto;justify-self:start}
+  #role-studio .hw-maker .rs-head-render+.rs-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  #role-studio .hw-maker .rs-head-render+.rs-controls:has(:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+  #role-studio .hw-material>nav button:first-child{margin-right:0}
+  #role-studio.hw-desk :is(a,button){min-height:42px}
+}
+@media(max-width:380px){
+  #role-studio .hw-title{font-size:14px}
+  #role-studio.hw-desk .rs-utils :is(a,button:not([aria-label])) svg{display:none}
+}

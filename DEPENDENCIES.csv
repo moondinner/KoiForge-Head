@@ -1,0 +1,63 @@
+﻿范围,依赖,版本,声明,证据
+build,@esbuild/win32-x64,0.28.2,MIT,Head/notices/esbuild-MIT.txt
+build,@rollup/rollup-win32-x64-gnu,4.71.1,MIT,node_modules/@rollup/rollup-win32-x64-gnu/LICENSE.md
+build,@rollup/rollup-win32-x64-msvc,4.71.1,MIT,node_modules/@rollup/rollup-win32-x64-msvc/LICENSE.md
+build,@types/estree,1.0.11,MIT,node_modules/@types/estree/LICENSE
+build,@types/react,19.3.4,MIT,node_modules/@types/react/LICENSE
+build,@types/react-dom,19.3.0,MIT,node_modules/@types/react-dom/LICENSE
+build,csstype,3.2.4,MIT,node_modules/csstype/LICENSE
+build,esbuild,0.28.2,MIT,node_modules/esbuild/LICENSE.md
+build,fdir,6.5.0,MIT,node_modules/fdir/LICENSE
+build,nanoid,3.3.20,MIT,node_modules/nanoid/LICENSE
+build,picocolors,1.1.1,ISC,node_modules/picocolors/LICENSE
+build,picomatch,4.0.7,MIT,node_modules/picomatch/LICENSE
+build,playwright,1.66.1,Apache-2.0,node_modules/playwright/LICENSE | node_modules/playwright/NOTICE
+build,playwright-core,1.66.1,Apache-2.0,node_modules/playwright-core/LICENSE | node_modules/playwright-core/NOTICE
+build,postcss,8.5.35,MIT,node_modules/postcss/LICENSE
+build,rollup,4.71.1,MIT,node_modules/rollup/LICENSE.md
+build,source-map-js,1.3.0,BSD-3-Clause,node_modules/source-map-js/LICENSE
+build,tinyglobby,0.2.17,MIT,node_modules/tinyglobby/LICENSE
+build,typescript,5.9.3,Apache-2.0,node_modules/typescript/LICENSE.txt
+build,vite,7.3.8,MIT,node_modules/vite/LICENSE.md
+native,UnityPy,1.25.4,MIT License,Head/native/Lib/site-packages/unitypy-1.25.4.dist-info/licenses/LICENSE
+native,archspec,0.2.9,Apache-2.0 OR MIT,Head/native/Lib/site-packages/archspec-0.2.9.dist-info/LICENSE-APACHE | Head/native/Lib/site-packages/archspec-0.2.9.dist-info/LICENSE-MIT | Head/native/Lib/site-packages/archspec-0.2.9.dist-info/NOTICE
+native,astc-encoder-py,0.1.12,MIT License,Head/native/Lib/site-packages/astc_encoder_py-0.1.12.dist-info/LICENSE
+native,attrs,26.1.0,MIT,Head/native/Lib/site-packages/attrs-26.1.0.dist-info/licenses/LICENSE
+native,brotli,1.2.1,MIT,Head/native/Lib/site-packages/brotli-1.2.1.dist-info/licenses/LICENSE
+native,etcpak,0.9.15,MIT License,Head/native/Lib/site-packages/etcpak-0.9.15.dist-info/LICENSE
+native,fsspec,2026.9.0,BSD-3-Clause,Head/native/Lib/site-packages/fsspec-2026.9.0.dist-info/licenses/LICENSE
+native,lz4,4.4.5,BSD License,Head/native/Lib/site-packages/lz4-4.4.5.dist-info/licenses/LICENSE
+native,numpy,2.4.4,BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0,Head/native/Lib/site-packages/numpy-2.4.4.dist-info/licenses/LICENSE.txt | Head/native/Lib/site-packages/numpy-2.4.4.dist-info/licenses/numpy/ma/LICENSE | Head/native/Lib/site-packages/numpy-2.4.4.dist-info/licenses/numpy/random/LICENSE.md | Head/native/Lib/site-packages/numpy-2.4.4.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md | Head/native/Lib/site-packages/numpy-2.4.4.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt | Head/native/Lib/site-packages/numpy-2.4.4.dist-info/licenses/numpy/random/src/distributions/LICENSE.md | Head/native/Lib/site-packages/numpy-2.4.4.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md | Head/native/Lib/site-packages/numpy-2.4.4.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md | Head/native/Lib/site-packages/numpy-2.4.4.dist-info/licenses/numpy/random/src/philox/LICENSE.md | Head/native/Lib/site-packages/numpy-2.4.4.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md | Head/native/Lib/site-packages/numpy-2.4.4.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md | Head/native/Lib/site-packages/numpy-2.4.4.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt | Head/native/Lib/site-packages/numpy-2.4.4.dist-info/licenses/numpy/_core/src/highway/LICENSE | Head/native/Lib/site-packages/numpy-2.4.4.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt | Head/native/Lib/site-packages/numpy-2.4.4.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING | Head/native/Lib/site-packages/numpy-2.4.4.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md | Head/native/Lib/site-packages/numpy-2.4.4.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE
+native,opencv-python-headless,5.0.0.93,Apache 2.0,Head/native/Lib/site-packages/opencv_python_headless-5.0.0.93.dist-info/LICENSE-3RD-PARTY.txt | Head/native/Lib/site-packages/opencv_python_headless-5.0.0.93.dist-info/LICENSE.txt
+native,pillow,12.2.0,MIT-CMU,Head/native/Lib/site-packages/pillow-12.2.0.dist-info/licenses/LICENSE
+native,scipy,1.17.1,BSD License,Head/native/Lib/site-packages/scipy-1.17.1.dist-info/LICENSE.txt
+native,texture2ddecoder,1.0.6,MIT License,Head/native/Lib/site-packages/texture2ddecoder-1.0.6.dist-info/LICENSE
+native,tpk_ar,0.2.4,MIT (LICENSE),Head/native/Lib/site-packages/tpk_ar-0.2.4.dist-info/licenses/LICENSE
+python,annotated-doc,0.0.7,MIT,Head/python/Lib/site-packages/annotated_doc-0.0.7.dist-info/licenses/LICENSE
+python,annotated-types,0.8.0,MIT,Head/python/Lib/site-packages/annotated_types-0.8.0.dist-info/licenses/LICENSE
+python,anyio,4.16.0,MIT,Head/python/Lib/site-packages/anyio-4.16.0.dist-info/licenses/LICENSE
+python,click,8.5.1,BSD-3-Clause,Head/python/Lib/site-packages/click-8.5.1.dist-info/licenses/LICENSE.txt
+python,fastapi,0.168.4,MIT,Head/python/Lib/site-packages/fastapi-0.168.4.dist-info/licenses/LICENSE
+python,h11,0.16.0,MIT,Head/python/Lib/site-packages/h11-0.16.0.dist-info/licenses/LICENSE.txt
+python,idna,3.22,BSD-3-Clause,Head/python/Lib/site-packages/idna-3.22.dist-info/licenses/LICENSE.md
+python,numpy,2.5.5,BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0,Head/python/Lib/site-packages/numpy-2.5.5.dist-info/licenses/LICENSE.txt | Head/python/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/ma/LICENSE | Head/python/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/LICENSE.md | Head/python/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md | Head/python/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt | Head/python/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/src/distributions/LICENSE.md | Head/python/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md | Head/python/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md | Head/python/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/src/philox/LICENSE.md | Head/python/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md | Head/python/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md | Head/python/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt | Head/python/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/_core/src/highway/LICENSE | Head/python/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt | Head/python/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING | Head/python/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md | Head/python/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE
+python,nvidia-ml-py,13.620.70,BSD,Head/notices/NVML.txt
+python,opentelemetry-api,1.46.2,Apache-2.0,Head/python/Lib/site-packages/opentelemetry_api-1.46.2.dist-info/licenses/LICENSE
+python,packaging,26.4,Apache-2.0 OR BSD-2-Clause,Head/python/Lib/site-packages/packaging-26.4.dist-info/licenses/LICENSE | Head/python/Lib/site-packages/packaging-26.4.dist-info/licenses/LICENSE.APACHE | Head/python/Lib/site-packages/packaging-26.4.dist-info/licenses/LICENSE.BSD
+python,pillow,13.0.0,MIT-CMU,Head/python/Lib/site-packages/pillow-13.0.0.dist-info/licenses/LICENSE
+python,psutil,7.2.2,BSD-3-Clause,Head/python/Lib/site-packages/psutil-7.2.2.dist-info/LICENSE
+python,pydantic,2.14.4,MIT,Head/python/Lib/site-packages/pydantic-2.14.4.dist-info/licenses/LICENSE
+python,pydantic_core,2.50.5,MIT,Head/python/Lib/site-packages/pydantic_core-2.50.5.dist-info/licenses/LICENSE
+python,scipy,1.18.1,BSD License,Head/python/Lib/site-packages/scipy-1.18.1.dist-info/LICENSE.txt
+python,starlette,1.11.2,BSD-3-Clause,Head/python/Lib/site-packages/starlette-1.11.2.dist-info/licenses/LICENSE.md
+python,tomlkit,0.15.3,MIT,Head/python/Lib/site-packages/tomlkit-0.15.3.dist-info/licenses/LICENSE
+python,typing-inspection,0.4.5,MIT,Head/python/Lib/site-packages/typing_inspection-0.4.5.dist-info/licenses/LICENSE
+python,typing_extensions,4.16.0,PSF-2.0,Head/python/Lib/site-packages/typing_extensions-4.16.0.dist-info/licenses/LICENSE
+python,uvicorn,0.58.0,BSD-3-Clause,Head/python/Lib/site-packages/uvicorn-0.58.0.dist-info/licenses/LICENSE.md
+source,pymeshio,3.0.1,Zlib,Head/notices/pymeshio.txt
+web,lucide,0.540.0,ISC,node_modules/lucide/LICENSE
+web,lucide-react,0.540.0,ISC,node_modules/lucide-react/LICENSE
+web,react,19.3.1,MIT,node_modules/react/LICENSE
+web,react-dom,19.3.1,MIT,node_modules/react-dom/LICENSE
+web,scheduler,0.28.0,MIT,node_modules/scheduler/LICENSE
+web,three,0.180.0,MIT,node_modules/three/LICENSE

@@ -1,0 +1,42 @@
+#role-studio .ark-settings{
+  width:min(535px,94vw);max-height:94dvh;padding:clamp(18px,3vw,28px);
+  color:var(--ink);background:var(--paper);box-shadow:0 18px 70px #09252035;overscroll-behavior:contain
+}
+#role-studio .ark-settings::backdrop{background:#092b29a0}
+#role-studio :is(.ark-title,.ark-actions,.ark-notice,.ark-privacy){display:flex;align-items:center;gap:10px}
+#role-studio .ark-title h2{font-size:22px}
+#role-studio .ark-title button{margin-left:auto;padding:7px;color:var(--dim)}
+#role-studio .ark-title+p{margin-top:6px}
+#role-studio .ark-settings dl{
+  display:grid;align-items:baseline;grid-template-columns:max-content minmax(0,1fr);
+  gap:5px 18px;margin:16px 0 20px;padding:13px 15px;background:var(--ice);border-radius:9px;font-size:13px
+}
+#role-studio .ark-settings dt{color:var(--dim)}
+#role-studio .ark-settings dd{margin:0;user-select:all}
+#role-studio .ark-settings label{display:block;font-weight:600}
+#role-studio .ark-settings input{margin-top:8px;font-size:16px;font-weight:400;border:1px solid #b6ccc4}
+#role-studio .ark-privacy{align-items:start;margin-top:9px;gap:6px}
+#role-studio .ark-privacy svg{margin-top:2px;width:15px;height:15px}
+#role-studio .ark-actions{margin:20px 0 12px;padding-top:16px;border-top:1px solid var(--rule);flex-wrap:wrap}
+#role-studio .ark-actions .rs-action{margin-left:auto}
+#role-studio .ark-clear{color:#aa3925}
+#role-studio .ark-clear:hover{color:#912918;background:#fff3ed}
+#role-studio .ark-settings :is([role=status],[role=alert]){margin-top:12px}
+#role-studio .ark-settings [role=status]{color:var(--green)}
+#role-studio .ark-notice{padding:10px 12px;border-radius:9px;background:var(--ice);color:var(--dim)}
+#role-studio .ark-notice span{flex:1}
+#role-studio .ark-notice .rs-secondary{flex:none}
+@media(max-width:440px){
+  #role-studio .rs-utils:has(.ark-launch) button svg:not(:only-child){display:none}
+  #role-studio .ark-actions{gap:6px}
+  #role-studio .ark-actions button{padding-inline:10px}
+  #role-studio .ark-settings dl{gap:4px 12px;padding:11px 12px}
+  #role-studio .ark-notice{font-size:13px;gap:8px}
+  #role-studio .ark-notice .rs-secondary{padding-inline:9px}
+}
+@media(max-width:365px){
+  #role-studio .rs-top:has(.ark-launch) :is(.rs-utils,.rs-modes) button{padding-inline:5px;font-size:13px}
+  #role-studio .ark-actions button{padding-inline:8px;font-size:13px}
+  #role-studio .ark-settings dl{display:block}
+  #role-studio .ark-settings dd+dt{margin-top:8px}
+}

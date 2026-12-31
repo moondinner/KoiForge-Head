@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KoiForge · 头壳精调</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 8Q18 31 30 16Q18 1 2 24' stroke='%23c53b22' fill='none' stroke-width='3'/%3E%3C/svg%3E">
+</head>
+<body>
+  <header>
+    <a href="/" class="brand" title="返回头壳制作工作台" aria-label="返回头壳制作工作台"><i data-icon="FishSymbol"></i><b>头壳制作</b></a>
+    <button id="toggleLibrary" class="icon" title="切换侧栏"><i data-icon="PanelLeft"></i></button>
+    <div class="breadcrumb"><span id="project">工作台</span><i data-icon="ChevronRight"></i><strong id="fileTitle">正在加载…</strong><span id="dirty"></span></div>
+    <nav>
+      <button id="undo" title="撤销 · Ctrl Z" class="icon" disabled><i data-icon="Undo2"></i></button>
+      <button id="redo" title="重做 · Ctrl Y" class="icon" disabled><i data-icon="Redo2"></i></button>
+      <span class="divider"></span>
+      <button id="save" title="保存 · Ctrl S" disabled><i data-icon="Save"></i><span>保存</span></button>
+      <button id="more" class="icon" title="更多操作"><i data-icon="Ellipsis"></i></button>
+      <button id="run" class="primary" title="运行工作流 · Ctrl Enter" disabled><i data-icon="Play"></i>运行</button>
+      <button id="stop" class="stop" hidden><i data-icon="Square"></i>停止</button>
+      <button id="toggleResults" class="icon" title="运行记录"><i data-icon="ListChecks"></i></button>
+    </nav>
+  </header>
+  <main>
+    <aside id="library">
+      <div class="tabs"><button id="workflows" class="on"><i data-icon="Workflow"></i>工作流</button><button id="palette"><i data-icon="Boxes"></i>节点库</button></div>
+      <div class="tools">
+        <label class="search"><i data-icon="Search"></i><input type="search" id="filter" placeholder="搜索工作流" aria-label="搜索工作流或节点"></label>
+        <button id="newFile" class="icon outline" title="新建工作流"><i data-icon="Plus"></i></button>
+      </div>
+      <div id="libraryList"></div>
+      <div class="drawerFoot">
+        <button id="import"><i data-icon="FileInput"></i>导入工作流</button>
+        <button id="refresh" class="icon" title="刷新文件和节点"><i data-icon="RefreshCw"></i></button>
+      </div>
+    </aside>
+    <section id="bpCanvas" tabindex="0" aria-label="节点画布">
+      <div id="bpWorld">
+        <div id="frames"></div>
+        <svg id="bpLinks" width="1" height="1" overflow="visible"></svg>
+        <div id="nodes"></div>
+        <svg width="1" height="1" overflow="visible" class="temp"><path id="connecting"></path></svg>
+      </div>
+      <div id="marquee" hidden></div>
+      <div id="zero" class="floating" hidden>
+        <i data-icon="Workflow"></i><h2>从一个节点开始</h2>
+        <p>双击空白处或按 Tab 搜索节点</p>
+        <button id="addFirst" class="primary"><i data-icon="Plus"></i>添加节点</button>
+      </div>
+      <div id="loading" class="floating"><i data-icon="LoaderCircle"></i><span>正在加载项目节点…</span></div>
+      <div id="controls" class="floating">
+        <button id="add" title="添加节点 · Tab" class="add icon"><i data-icon="Plus"></i></button>
+        <button id="select" class="icon on" title="选择 · V"><i data-icon="MousePointer2"></i></button>
+        <button id="hand" class="icon" title="平移 · H 或长按空格"><i data-icon="Hand"></i></button>
+        <span class="divider"></span>
+        <button id="minus" class="icon" title="缩小"><i data-icon="Minus"></i></button>
+        <button id="btnZoomReset" title="恢复 100%">100%</button>
+        <button id="plus" class="icon" title="放大"><i data-icon="Plus"></i></button>
+        <button id="fit" class="icon" title="适应画布 · F"><i data-icon="Maximize"></i></button>
+      </div>
+      <div id="minimap" class="floating" title="点击定位"><svg id="mapNodes"></svg><div id="mapView"></div></div>
+    </section>
+    <aside id="inspector" hidden>
+      <div class="drawerHead"><b id="panelTitle">节点参数</b><button id="closePanel" class="icon" title="关闭面板"><i data-icon="X"></i></button></div>
+      <div id="details"></div>
+    </aside>
+  </main>
+  <footer><span class="engine"><i></i>KoiForge Head</span><span id="stats"></span><button id="progress"></button><button id="help" title="快捷键"><i data-icon="Keyboard"></i><span>快捷键</span></button></footer>
+  <div id="menu" hidden></div>
+  <div id="notice" role="status" hidden></div>
+  <input id="importFile" type="file" accept=".json" hidden>
+  <dialog id="modal"><div class="drawerHead"><b id="modalTitle"></b><button id="closeModal" class="icon" title="关闭对话框"><i data-icon="X"></i></button></div><div id="modalBody"></div></dialog>
+  <script type="module" src="/studio/entry.js"></script>
+</body>
+</html>

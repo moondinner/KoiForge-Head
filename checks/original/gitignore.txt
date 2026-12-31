@@ -1,0 +1,13 @@
+/vendor/
+/dist/
+__pycache__/
+*.pyc
+*.zip
+*.log
+*.blend*
+*.unity3d
+*.pmx
+.env*
+local.json
+head-config.json
+HeadTemplate-private.zip

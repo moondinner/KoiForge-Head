@@ -1,0 +1,190 @@
+*{box-sizing:border-box}
+button{background:none;cursor:pointer;border:0}
+button:disabled{opacity:.6;cursor:not-allowed}
+input{width:100%;min-width:0;border:1px solid var(--rule);padding:11px;border-radius:7px}
+form label{display:block}
+form input{margin-top:9px}
+dialog{max-height:90dvh;overflow:auto;border:0;border-radius:16px;padding:28px;width:min(460px,94%);color:inherit}
+dialog::backdrop{background:#14272f70}
+#role-studio {
+  --ink:#143641; --dim:#526e68; --rule:#d7e4df; --green:#10665c; --mint:#dfefe9;
+  --ice:#f1f6f4; --paper:#fff; --muted:var(--dim);
+  --space:clamp(18px,2.35vw,42px); --gap:clamp(14px,1.32vw,24px);
+  background:var(--ice); color:var(--ink); min-height:100dvh; isolation:isolate;
+  font:14px/1.55 "Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;
+  font-variant-numeric:tabular-nums; overflow-wrap:anywhere;
+}
+#role-studio :is(button,input,select,a){color:inherit;font:inherit;min-width:0}
+#role-studio :is(button,a){
+  display:inline-flex; align-items:center; justify-content:center; min-height:38px; gap:7px;
+  padding:7px 12px; font-weight:600; text-decoration:none; margin:0; border-radius:8px;
+}
+#role-studio button:hover,#role-studio .rs-link:hover{background:#e6f2ed;color:#07564c}
+#role-studio :focus-visible{outline:3px solid #168575;outline-offset:2px}
+#role-studio :is(h1,h2,p){margin:0}
+#role-studio h1{font-size:clamp(24px,2vw,32px);line-height:1.35;letter-spacing:.02em}
+#role-studio h2,#role-studio .rs-tile strong{font-size:17px}
+#role-studio :is(small,summary){font-size:13px;color:var(--dim);font-weight:400}
+#role-studio :is(p,small){white-space:normal}
+#role-studio p[role=alert]{color:#aa3925}
+#role-studio svg{width:17px;height:17px;flex:none;stroke-width:1.9}
+#role-studio img{display:block;width:100%;height:100%;object-fit:contain}
+#role-studio .rs-action{background:var(--green);color:white;padding-inline:17px}
+#role-studio .rs-action:hover{background:#074f47;color:white}
+#role-studio .rs-link{color:var(--green);padding-inline:6px}
+#role-studio .rs-secondary{background:white;color:var(--green);border:1px solid var(--rule)}
+#role-studio .rs-secondary:hover{border-color:#89b7a9}
+#role-studio .rs-top{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  gap:12px;padding:12px var(--space);background:var(--paper);border-bottom:1px solid var(--rule);
+}
+#role-studio :is(.rs-branding,.rs-identity,.rs-utils,.rs-modes,.rs-heading,.rs-controls,.rs-row,.rs-line,.rs-look){
+  display:flex;align-items:center;gap:10px;min-width:0;
+}
+#role-studio :is(.rs-heading,.rs-controls,.rs-line,.rs-row){flex-wrap:wrap}
+#role-studio .rs-brand{font-size:21px;font-weight:730;letter-spacing:-.6px;padding:0 19px 0 0;border-radius:0;position:relative}
+#role-studio .rs-brand:after{content:"";border-right:1px solid var(--rule);height:22px;position:absolute;right:0}
+#role-studio .rs-brand svg{height:33px;width:33px;color:#c95632;stroke-width:2.25}
+#role-studio .rs-utils{justify-content:end;gap:3px}
+#role-studio .rs-utils [aria-pressed=true]{background:var(--mint);color:var(--green)}
+#role-studio :is(.rs-page,.rs-content){
+  display:flex;flex-direction:column;align-items:stretch;gap:var(--gap);
+  padding:var(--space);min-width:0;
+}
+#role-studio .rs-page{max-width:1280px;margin:0 auto;padding-block:clamp(25px,4.7vw,72px)}
+#role-studio .rs-page .rs-heading{margin-bottom:7px}
+#role-studio .rs-heading{justify-content:space-between}
+#role-studio .rs-search{display:flex;gap:10px;align-items:center;border-radius:10px;padding:0 14px;color:var(--dim);background:white;border:1px solid #cddfd8}
+#role-studio .rs-search:focus-within{outline:2px solid var(--green)}
+#role-studio .rs-search input{outline:none;background:none;border:0;width:205px;padding:10px 0}
+#role-studio .rs-library-heading h1{margin-right:auto}
+#role-studio .rs-library-heading .rs-action{min-height:44px}
+#role-studio .rs-new{
+  width:min(496px,94vw);max-height:94dvh;color:var(--ink);padding:clamp(18px,3vw,30px);
+  box-shadow:0 18px 70px #09252035;overscroll-behavior:contain
+}
+#role-studio .rs-new::backdrop{background:#092b29a0}
+#role-studio .rs-new form{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+#role-studio :is(.rs-new-title,.rs-new-actions,.rs-new-file,.rs-new-caption){display:flex;align-items:center;gap:10px}
+#role-studio :is(.rs-new-title,.rs-new-file){justify-content:space-between}
+#role-studio .rs-new-title h2{font-size:22px}
+#role-studio .rs-new-title button{padding:7px;color:var(--dim)}
+#role-studio .rs-new-name{margin:0;font-weight:600}
+#role-studio .rs-new-name input{font-weight:400;font-size:16px;border:1px solid #b6ccc4}
+#role-studio .rs-new-ref{margin:9px 0}
+#role-studio .rs-new-drop{
+  position:relative;overflow:hidden;width:100%;height:clamp(130px,22dvh,190px);flex-direction:column;
+  background:#f5f9f7;color:var(--green);border:1px dashed #95b7aa;gap:4px;padding:5px
+}
+#role-studio .rs-new-drop[data-drag=true],#role-studio .rs-new-drop:hover{background:var(--mint);border-color:var(--green)}
+#role-studio .rs-new-drop>svg{width:34px;height:34px;stroke-width:1.45;margin-bottom:7px}
+#role-studio .rs-new-replace{display:inline-flex;align-items:center;gap:5px;position:absolute;bottom:7px;right:7px;
+  padding:4px 8px;color:white;background:#153430cf;font-size:12px;border-radius:6px}
+#role-studio .rs-new-file small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#role-studio .rs-new-file button{padding:5px}
+#role-studio .rs-new-next{color:var(--green)}
+#role-studio .rs-new-actions{justify-content:flex-end;padding-top:16px;border-top:1px solid var(--rule)}
+#role-studio .rs-roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.8vw,28px)}
+#role-studio .rs-person{
+  display:grid;grid-template-columns:1fr auto;text-align:left;gap:0;padding:0;
+  color:var(--ink);background:white;border:1px solid var(--rule);border-radius:16px;overflow:hidden;
+  transition:box-shadow .15s,border-color .15s;
+}
+#role-studio .rs-portrait{display:block;aspect-ratio:1/1;grid-column:1/-1;background:#fff;overflow:hidden;width:100%;border-bottom:1px solid var(--rule)}
+#role-studio .rs-portrait img{object-fit:cover}
+#role-studio .rs-person-info{display:flex;flex-direction:column;padding:20px 22px;gap:5px;font-size:13px;font-weight:400;color:var(--dim)}
+#role-studio .rs-name{font-size:21px;font-weight:660;color:var(--ink)}
+#role-studio .rs-round{height:38px;width:38px;display:grid;place-items:center;margin-right:20px;color:var(--green);background:var(--ice);border-radius:50%}
+#role-studio :is(.rs-person,.rs-tile):hover{background:white;border-color:#91baa9;box-shadow:0 8px 28px #1f4d4010}
+#role-studio .rs-person:hover .rs-round{background:var(--green);color:white}
+#role-studio .rs-look{margin-bottom:10px;gap:5px}
+#role-studio .rs-look select{background:white;border-radius:8px;border:1px solid var(--rule);padding:8px 7px;flex:1}
+#role-studio .rs-row>:first-child{margin-right:auto}
+#role-studio .rs-row>span:first-child{color:var(--dim)}
+#role-studio .rs-controls{gap:6px}
+#role-studio .rs-controls button[aria-pressed=true]{background:var(--mint);color:var(--green)}
+#role-studio .rs-controls .rs-action{margin-left:auto}
+#role-studio :is(.rs-panel,.rs-list){background:white;border:1px solid var(--rule);padding:var(--gap);border-radius:13px;min-width:0}
+#role-studio .rs-panel{display:flex;flex-direction:column;gap:15px;align-items:stretch;justify-content:start}
+#role-studio .rs-note{display:flex;align-items:start;gap:10px;line-height:1.7;background:#fff9eb;border:1px solid #f0e4be;padding:12px 15px;color:#77511c;border-radius:9px}
+#role-studio .rs-note svg{margin-top:3px}
+#role-studio .rs-tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:4px 9px;border-radius:6px;line-height:1.4;background:var(--ice);color:var(--dim);font-weight:550}
+#role-studio .rs-tag.is-ready{color:var(--green);background:#e8f5ef}
+#role-studio .rs-tag svg{width:14px;height:14px}
+#role-studio :is(.rs-refs,.rs-compare){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:start}
+#role-studio .rs-blank,#role-studio .rs-fallback{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;min-height:210px;color:var(--dim);font-size:14px}
+#role-studio .rs-fallback{height:100%;min-height:0}
+#role-studio :is(.rs-blank,.rs-fallback) svg{height:34px;width:34px;stroke-width:1.4}
+#role-studio .rs-media{display:flex;align-items:center;justify-content:center;background:#f6f9f8;border-radius:8px;overflow:hidden;color:#79928b;position:relative}
+#role-studio .rs-media>svg{width:30px;height:30px;stroke-width:1.4}
+#role-studio .rs-files{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(156px,100%),1fr));gap:12px}
+#role-studio .rs-file{flex-direction:column;align-items:stretch;justify-content:start;text-align:left;padding:5px;gap:5px}
+#role-studio .rs-file .rs-media{width:100%;aspect-ratio:1;margin-bottom:3px}
+#role-studio details{display:block}
+#role-studio summary{cursor:pointer;color:var(--green);font-weight:600}
+#role-studio details[open] summary{margin-bottom:14px}
+#role-studio .rs-modal{width:min(1040px,93vw);max-height:94dvh;padding:18px 22px;overflow:auto;color:var(--ink)}
+#role-studio .rs-original{display:grid;height:67dvh;grid-template-rows:100%;grid-template-columns:100%;overflow:auto;margin:15px auto}
+#role-studio .is-zoomed img{width:auto;height:auto}
+#role-studio .rs-head h2{display:flex;align-items:center;gap:9px}
+#role-studio .rs-head h2 svg{width:22px;height:22px;color:var(--green)}
+#role-studio .rs-head-pins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#role-studio .rs-head-pins button{padding:9px 12px;justify-content:start;text-align:left;gap:12px;background:#f7faf9;border:1px solid var(--rule)}
+#role-studio .rs-head-pins button:hover{background:var(--ice);border-color:#89b7a9}
+#role-studio .rs-head-pins :is(strong,small){display:block}
+#role-studio .rs-head-pins .rs-media{width:clamp(48px,5vw,78px);aspect-ratio:1;background:white}
+#role-studio .rs-head-pins button>svg{margin-left:auto;color:var(--dim)}
+#role-studio .rs-head-actions .rs-action{margin:0}
+#role-studio .rs-head button:disabled{opacity:.55;cursor:not-allowed}
+#role-studio .rs-head-progress span{white-space:pre-wrap}
+#role-studio .rs-head-progress svg{margin-right:7px;vertical-align:middle}
+#role-studio .rs-head-output{display:flex;align-items:center;gap:var(--gap);border-top:1px solid var(--rule);padding-top:var(--gap);flex-wrap:wrap}
+#role-studio .rs-head-output>div{flex:1 1 min(300px,100%);min-width:0}
+#role-studio .rs-head-output .rs-media{height:clamp(260px,26vw,460px);width:100%;padding:0;cursor:zoom-in;margin-bottom:8px}
+#role-studio .rs-head-render>svg{position:absolute;bottom:12px;right:12px;color:var(--green);width:21px;height:21px}
+#role-studio .rs-head-meta{display:grid;justify-items:start;gap:12px;grid-template-columns:minmax(0,1fr)}
+#role-studio .rs-head-meta details{max-width:100%}
+#role-studio .rs-head-meta details p{margin-top:8px}
+#role-studio .rs-folder-path{user-select:all;overflow-wrap:anywhere}
+#role-studio .rs-head[aria-label="头壳与五官"] .rs-head-render+.rs-controls{gap:4px}
+#role-studio .rs-head[aria-label="头壳与五官"] .rs-head-render+.rs-controls button{padding:6px 9px}
+@media(prefers-reduced-motion:no-preference){
+  #role-studio .rs-head-progress svg{animation:rs-spin 1.2s linear infinite}
+  @keyframes rs-spin{to{transform:rotate(360deg)}}
+}
+
+
+#role-studio .hw-share{margin-left:auto}
+#role-studio .rs-library-heading+small{margin-top:-9px}
+#role-studio .hw-handoff{justify-self:start}
+#role-studio .hw-result p[role=status]{color:var(--green)}
+@media(max-width:880px){
+  #role-studio .rs-roles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #role-studio .hw-share{margin-left:0;width:100%}
+}
+@media(max-width:660px){
+
+  #role-studio .rs-head-pins{gap:6px}
+  #role-studio .rs-head-pins button{flex-direction:column;text-align:center;gap:4px;padding:8px 2px}
+  #role-studio .rs-head-pins .rs-media{width:min(68px,90%)}
+  #role-studio .rs-head-pins small{font-size:12px}
+  #role-studio .rs-head-pins button>svg{display:none}
+  #role-studio{--space:15px;--gap:12px}
+  #role-studio .rs-top{padding-block:10px}
+  #role-studio .rs-branding{width:100%}
+  #role-studio .rs-brand{font-size:18px;padding-right:12px}
+  #role-studio .rs-brand svg{width:26px;height:26px}
+
+  #role-studio .rs-branding{gap:7px}
+  #role-studio .rs-library-heading .rs-search{order:1;width:100%}
+  #role-studio .rs-new form{gap:14px}
+  #role-studio :is(.rs-compare,.rs-roles){grid-template-columns:minmax(0,1fr)}
+  #role-studio .rs-roles{gap:13px}
+  #role-studio .rs-person{grid-template-columns:31% minmax(0,1fr) auto}
+  #role-studio .rs-portrait{grid-column:1;border:none}
+  #role-studio .rs-person-info{padding:12px}
+  #role-studio .rs-round{margin-right:9px}
+  #role-studio .rs-name{font-size:18px}
+  #role-studio .rs-modal{padding:14px}
+  #role-studio .rs-files{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

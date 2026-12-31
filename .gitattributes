@@ -1,0 +1,3 @@
+# Preserve pinned worker bytes even when Windows autocrlf is enabled.
+* -text
+*.py diff=python

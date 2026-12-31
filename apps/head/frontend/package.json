@@ -1,0 +1,22 @@
+{
+  "name": "koiforge-head",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build"
+  },
+  "dependencies": {
+    "lucide": "0.540.0",
+    "lucide-react": "^0.540.0",
+    "react": "^19",
+    "react-dom": "^19",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "playwright": "^1.55",
+    "typescript": "^5.9",
+    "vite": "^7"
+  }
+}

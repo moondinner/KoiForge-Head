@@ -1,0 +1,203 @@
+{
+  "LoadImage": {
+    "title": "加载图像",
+    "category": "基础",
+    "description": "",
+    "inputs": {
+      "image": {
+        "type": "COMBO",
+        "required": true,
+        "default": "",
+        "choices": []
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "IMAGE",
+        "label": "IMAGE"
+      },
+      "1": {
+        "type": "MASK",
+        "label": "MASK"
+      }
+    },
+    "sink": false,
+    "package": "KoiForge"
+  },
+  "PreviewImage": {
+    "title": "预览图像",
+    "category": "基础",
+    "description": "",
+    "inputs": {
+      "images": {
+        "type": "IMAGE",
+        "required": true
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "IMAGE",
+        "label": "IMAGE"
+      }
+    },
+    "sink": true,
+    "package": "KoiForge"
+  },
+  "PreviewAny": {
+    "title": "预览数据",
+    "category": "基础",
+    "description": "",
+    "inputs": {
+      "source": {
+        "type": "*",
+        "required": true
+      }
+    },
+    "outputs": {},
+    "sink": true,
+    "package": "KoiForge"
+  },
+  "Preview3D": {
+    "title": "预览模型",
+    "category": "基础",
+    "description": "",
+    "inputs": {
+      "model_file": {
+        "type": "FILE_3D_GLB",
+        "required": true
+      }
+    },
+    "outputs": {},
+    "sink": true,
+    "package": "KoiForge"
+  },
+  "SaveImage": {
+    "title": "保存图像",
+    "category": "基础",
+    "description": "",
+    "inputs": {
+      "images": {
+        "type": "IMAGE",
+        "required": true
+      },
+      "filename_prefix": {
+        "type": "STRING",
+        "required": true,
+        "default": "KoiForgeHead"
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "IMAGE",
+        "label": "IMAGE"
+      }
+    },
+    "sink": true,
+    "package": "KoiForge"
+  },
+  "start": {
+    "title": "任务开始",
+    "category": "执行",
+    "description": "",
+    "inputs": {},
+    "outputs": {},
+    "sink": false,
+    "package": "KoiForge"
+  },
+  "branch": {
+    "title": "条件分支",
+    "category": "执行",
+    "description": "",
+    "inputs": {
+      "condition": {
+        "type": "BOOLEAN",
+        "required": true,
+        "default": true
+      }
+    },
+    "outputs": {},
+    "sink": false,
+    "package": "KoiForge"
+  },
+  "string": {
+    "title": "文本",
+    "category": "数据",
+    "description": "",
+    "inputs": {
+      "value": {
+        "type": "STRING",
+        "required": true,
+        "default": "",
+        "multiline": true
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "STRING",
+        "label": "STRING"
+      }
+    },
+    "sink": false,
+    "package": "KoiForge"
+  },
+  "int": {
+    "title": "整数",
+    "category": "数据",
+    "description": "",
+    "inputs": {
+      "value": {
+        "type": "INT",
+        "required": true,
+        "default": 0
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "INT",
+        "label": "INT"
+      }
+    },
+    "sink": false,
+    "package": "KoiForge"
+  },
+  "float": {
+    "title": "小数",
+    "category": "数据",
+    "description": "",
+    "inputs": {
+      "value": {
+        "type": "FLOAT",
+        "required": true,
+        "default": 0.0
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "FLOAT",
+        "label": "FLOAT"
+      }
+    },
+    "sink": false,
+    "package": "KoiForge"
+  },
+  "bool": {
+    "title": "开关",
+    "category": "数据",
+    "description": "",
+    "inputs": {
+      "value": {
+        "type": "BOOLEAN",
+        "required": true,
+        "default": false
+      }
+    },
+    "outputs": {
+      "0": {
+        "type": "BOOLEAN",
+        "label": "BOOLEAN"
+      }
+    },
+    "sink": false,
+    "package": "KoiForge"
+  }
+}
