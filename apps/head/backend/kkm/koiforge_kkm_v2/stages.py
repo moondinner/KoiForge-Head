@@ -10,7 +10,7 @@ def ident(data):
     return hashlib.sha256(json.dumps(data,sort_keys=True,ensure_ascii=False,allow_nan=False).encode()).hexdigest()
 if digest(CORE/'pipeline.py')!='ca5c41af58664eed03fef5b4541d5836bf72fe89ef2c250d5ef5ec79f54442a5':
     raise ImportError('KKM 原生接口版本不匹配')
-if digest(CORE/'origin.json')!='e05f9993400cf55e5a558c45c2a5f3cb0b757e85a50531f1266ae602c644ed10':
+if digest(CORE/'origin.json')!='41d1d96b07967a469236073dd959812df88921e4e0073cdc1fd1e2d143387333':
     raise ImportError('KKM 原生算法清单不匹配')
 from ..koiforge_kkm import pipeline as core
 read,dump=core.read,core.dump
