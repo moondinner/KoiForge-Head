@@ -6,7 +6,7 @@ import type {Api,Asset,Pilot} from './api'
 const titles={fit:'制作灰模',full:'制作完整头部'}
 type Mode=keyof typeof titles
 type Task={mode:Mode|'read',state:'running'|'done'|'error'|'cancelled',label:string,cancel:boolean,task:string,release?:string,part?:string}
-type Result={run:string,mode:'fit'|'full',model:string,manifest:string,parameters:string,summary:string[],created:string,previews:Asset[]}
+type Result={run:string,mode:'fit'|'full',model:string,manifest:string,parameters:string,summary:string[],created:string,previews:Asset[],package?:string}
 type Plan={
   ready:boolean,reason?:string,route?:string,full?:boolean,token?:string,release?:string,version?:string,
   fitUrl?:string,fullUrl?:string,results:Result[],warnings:string[],task:Task|null
@@ -19,7 +19,7 @@ const base='role-studio/head'
 const message=(e:unknown)=>e instanceof Error?e.message:'请求失败，请刷新工作台。'
 
 function Output({result,inspect,request,refresh,subject}:{
-  result:Result,inspect:Props['inspect'],request:(action:'folder'|'views'|'handoff')=>Promise<{message?:string}>,refresh:()=>void,subject:string
+  result:Result,inspect:Props['inspect'],request:(action:'folder'|'views'|'handoff'|'package')=>Promise<{message?:string}>,refresh:()=>void,subject:string
 }){
   const [index,select]=useState(0)
   const view=result.previews[index]
@@ -65,6 +65,7 @@ function Output({result,inspect,request,refresh,subject}:{
       <button className="rs-secondary hw-handoff" disabled={busy} onClick={handoff}>
         <Send/>{handing?'正在交接…':'交给总工作台'}</button>
       {messageSent&&<p role="status">{messageSent}</p>}
+      {result.package&&<ResultFolder file={result.package} label="打开 ZIPMOD 和人物卡目录" disabled={busy} open={()=>request('package')}/>}
       <ResultFolder file={result.model} label="打开模型目录" disabled={busy} open={()=>request('folder')}/>
       {error&&<p role="alert">{error}</p>}
       <details><summary>模型、参数和交付记录</summary>
@@ -119,12 +120,53 @@ export default function HeadStudio({api,pilot,configured,choose,inspect,update}:
     return ()=>{live=false;clearTimeout(timer)}
   },[api,search,running])
   const inputs=pilot.modules.slice(0,3)
+  const firstPortrait=inputs.length===3&&inputs.every(m=>!m.adopted)&&inputs[0].versions.length===1&&
+    inputs[0].versions[0].version==='h001'&&inputs[0].versions[0].eligible&&inputs[0].versions[0].files.some(f=>f.slot==='face')
+  const [progress,show]=useState('')
+  async function completePortrait(){
+    if(sending||running||(!inputs[0]?.adopted&&!firstPortrait))return
+    const todo=inputs.slice(1).filter(m=>!m.adopted)
+    if(!todo.length)return
+    const cap=todo.length*5
+    if(!confirm(pilot.role+' · '+look+'　制作完整头部？\n'+(firstPortrait?'将采用首版正面头像 h001。':'')+'将向方舟发送头像及派生素材，自动生成并采用'+todo.map(m=>m.name).join('、')+'，最多 '+cap+' 次计费请求。随后启动本机 KK 制作 ZIPMOD 和人物卡。请先关闭游戏和工作室，素材准备期间保持本页打开。'))return
+    send(true);warn('')
+    let current=pilot,remaining=cap
+    try{
+      if(firstPortrait)current=await api('character-pilot/select',{...ctx,part:inputs[0].name,version:'h001'})
+      for(const m of todo){
+        const context={id,look,revision:current.revision,part:m.code}
+        show('正在准备'+m.name)
+        const payload={...context,intent:'generate',uploads:{},manual:false}
+        const quote=await api('material-studio/plan',payload)
+        if(!quote.token||!Number.isInteger(quote.paid)||quote.paid<0||quote.paid>remaining)throw Error(quote.blocked||'生成预算变化，已停止')
+        remaining-=quote.paid
+        let job=await api('material-studio/start',{...payload,token:quote.token,confirmed:quote.paid})
+        const run=job.id
+        while(job.state==='running'){
+          show(job.message)
+          await new Promise(resolve=>setTimeout(resolve,1200))
+          job=(await api('material-studio/status?'+new URLSearchParams(context))).task
+          if(!job||job.id!==run)throw Error('素材任务已变化，已停止')
+        }
+        if(job.state!=='done'||job.incomplete||!job.version?.startsWith('h')||job.message.includes('需复核'))throw Error(job.message||'请核对素材')
+        current=await api('character-pilot/select',{id,look,revision:current.revision,part:m.name,version:job.version})
+      }
+      const pins={id,look,revision:current.revision}
+      const fresh:Plan=await api(base+'?'+new URLSearchParams(pins))
+      if(!fresh.full||!fresh.token)throw Error(fresh.reason||'素材尚未齐备')
+      await api(base+'/start',{...pins,mode:'full',token:fresh.token})
+      update(current)
+    }catch(e){
+      if(current!==pilot){alert(message(e));update(current)}
+      else warn(message(e))
+    }finally{send(false);show('')}
+  }
   const start=async(mode:Mode)=>{
     if(!plan?.ready||sending||running)return
     const pins=inputs.filter(m=>m.adopted).map(m=>m.name+' '+m.adopted).join(' · ')
     const notice=plan.release?'复用发布 '+plan.release:'将在本机发布所选头部素材'
     if(!confirm(pilot.role+' · '+look+'　'+titles[mode]+'？\n'+pins+'\n'+notice+'，由 '+plan.route+' 在本机读取。'+
-       '制作时会自动检查素材版本，不会发起在线生成。'))return
+       '制作时会自动检查素材版本，不会发起在线生成。'+(mode==='full'?'请先关闭游戏和工作室。随后将自动启动 KK 校色并保存 ZIPMOD 和人物卡。':'')))return
     send(true);warn('')
     try{
       const next:Task=await api(base+'/start',{...ctx,mode,token:plan.token})
@@ -158,17 +200,19 @@ export default function HeadStudio({api,pilot,configured,choose,inspect,update}:
       {error&&<div className="rs-row"><p role="alert">{error}</p>
         {!plan&&<button className="rs-secondary" onClick={()=>{warn('');reload(i=>i+1)}}>重新核对</button>}
       </div>}
-      {plan?.reason&&<div className="rs-note"><CircleAlert/>{plan.reason}</div>}
+      {plan?.reason&&!firstPortrait&&<div className="rs-note"><CircleAlert/>{plan.reason}</div>}
       {plan?.ready&&<>
         <p>{!configured?'本机制作环境未就绪，请检查头壳工作台安装。':plan.release?
           '已固定头部输入，可直接制作或打开蓝图精调。':'首次制作会在本机自动发布并读取所选头部素材。'}
-          {configured&&!plan.full&&' 当前可制作灰模，采用五官后可继续制作完整头部。'}</p>
+          {configured&&plan.full&&' K0.5 将自动导出 ZIPMOD 和配套人物卡。'}</p>
         {!running&&configured&&<div className="rs-controls rs-head-actions">
-          {(['fit','full'] as const).map(mode=><button key={mode} disabled={sending||mode==='full'&&!plan.full}
+          {(['fit','full'] as const).filter(mode=>mode==='fit'||plan.full).map(mode=><button key={mode} disabled={sending}
             className={mode==='fit'?'rs-action':'rs-secondary'} onClick={()=>start(mode)}>
             {mode==='fit'&&<Box/>}{titles[mode]}</button>)}
         </div>}
       </>}
+      {configured&&plan&&!plan.full&&(firstPortrait||inputs[0]?.adopted)&&!running&&inputs.slice(1).some(m=>!m.adopted)&&
+        <button className="rs-action" disabled={sending} onClick={completePortrait}>{progress||titles.full}</button>}
       {task&&<div className={'rs-row rs-head-progress'+(task.state==='error'?' rs-note':'')} role="status">
         <span>{running&&<LoaderCircle/>}{task.mode==='read'?'读取素材':titles[task.mode]}　{task.label}</span>
         {task.part==='01'&&<button className="rs-secondary" onClick={()=>choose('01')}>核对光头分区<ChevronRight/></button>}

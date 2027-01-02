@@ -97,7 +97,7 @@ function App(){
       !data?<p className="rs-page" role="status">正在读取角色库…</p>:
       !route.role?<><Gallery catalog={data.catalog} open={id=>go({...home,role:id})} create={()=>setCreating(true)}/>
         {creating&&<NewRole names={data.catalog.roles.map(r=>r.name)} close={()=>setCreating(false)}
-          created={id=>{setCreating(false);setData(undefined);reload();go({role:id,part:'00',look:''})}}/>}</>:
+          created={(id,portrait)=>{setCreating(false);setData(undefined);reload();go({role:id,part:portrait?'':'00',look:''})}}/>}</>:
       !role?.pilot?<main className="rs-page">
         <Notice>{role?'该角色尚未建立造型。':'当前素材库中找不到该角色。'}请切换角色后重试。</Notice></main>:
       <Workspace key={role.id+'/'+route.look} library={data.library} {...{role,route,go,inspect}}/>}

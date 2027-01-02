@@ -319,6 +319,10 @@ def _execute(lab, task, lib, plan, mode):
                 head_views.ensure(result, lab.settings())
             except (OSError, ValueError, subprocess.SubprocessError):
                 label = "模型已保存，全头预览未完成，可在结果中重新生成。"
+            if getattr(lib, "head_only", False) and not task["cancel"]:
+                from apps.head.backend.k05.deliver import deliver
+                deliver(lab.home.parent, task, result, job.id)
+                label = "ZIPMOD 和配套人物卡已通过 KK 回读，点击打开卡包目录。"
         with lab.lock:
             if task["cancel"]:
                 task.update(state="cancelled", label="已停止任务，已完成的模型已保留")
@@ -376,7 +380,14 @@ def install(lab, tasks=None):
         with lab.lock:
             task = tasks.get(_task_key(lab.home, id, look, revision))
             lib = pilot.Library(lab.home, look, id, revision)
-            return dict(_describe(lib), task=task.copy() if task else None)
+            data = _describe(lib)
+            if getattr(lib, "head_only", False):
+                from apps.head.backend.k05.deliver import package
+                for result in data["results"]:
+                    path = package(lab.home.parent, result["run"])
+                    if path.is_file() and path.with_name("verified.json").is_file():
+                        result["package"] = str(path)
+            return dict(data, task=task.copy() if task else None)
 
     @lab.app.post(BASE + "/start")
     def start(req: Start):
@@ -437,6 +448,19 @@ def install(lab, tasks=None):
                 if sha256(content).hexdigest() == expected and content.startswith(b"\x89PNG\r\n\x1a\n"):
                     return Response(content, media_type="image/png", headers={"Cache-Control": "private, no-store"})
         raise HTTPException(409, "头壳预览不存在或已变化，请重新核对")
+
+    @lab.app.post(BASE + "/package")
+    def package_folder(req: OpenResult):
+        from apps.head.backend.k05.deliver import package
+        result = current_result(req)
+        path = package(lab.home.parent, result["run"])
+        if not path.is_file() or not path.with_name("verified.json").is_file():
+            raise HTTPException(404, "本次卡包尚未生成")
+        meta = store.read(path.with_name("verified.json"))
+        if meta.get("model") != result["sha256"] or meta.get("sha") != store.sha(path):
+            raise HTTPException(409, "卡包或模型已变化")
+        subprocess.Popen(["explorer.exe", str(path.parent)])
+        return {"state": "opened"}
 
     @lab.app.post(BASE + "/folder")
     def folder(req: OpenResult):

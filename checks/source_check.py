@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[1]
 ADAPTER=False
 def check():
     workers=set((ROOT/'blender-workers.txt').read_text('utf8').splitlines())
-    if len(workers)!=27:raise ValueError('Review the Blender inventory')
+    if len(workers)!=37:raise ValueError('Review the Blender inventory')
     given=json.loads((ROOT/'checks/rc1-files.json').read_bytes())
     wanted={n for n in given if n.endswith('.py')}
     if ADAPTER and wanted!=workers:raise ValueError('Worker set mismatch')
@@ -32,7 +32,7 @@ def check():
         if set(given)-tracked:raise ValueError('Incomplete Git index')
         for n in tracked:
             p=ROOT/n
-            if p.is_symlink() or p.suffix.lower() in {'.exe','.dll','.blend','.pmx','.png','.jpg','.npz','.zip','.unity3d','.key','.pem','.log'} or p.name.startswith('.env') or p.name in {'generated-data.json','local.json'} or set(p.parts)&{'vendor','node_modules','workspace','__pycache__'}:raise ValueError(n)
+            if p.is_symlink() or p.suffix.lower() in {'.exe','.dll','.blend','.pmx','.png','.jpg','.npz','.zip','.unity3d','.bundle','.zipmod','.key','.pem','.log'} or p.name.startswith('.env') or p.name in {'generated-data.json','local.json'} or set(p.parts)&{'vendor','node_modules','workspace','__pycache__'}:raise ValueError(n)
             if p.suffix=='.py' and n not in wanted and not n.startswith('checks/'):raise ValueError(n)
     print('RC2 source inventory OK:',len(given))
 if __name__=='__main__':check()

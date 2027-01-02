@@ -25,3 +25,13 @@ runtime/custom_nodes/koiforge_kkm/engine/tools/kk_workbench_feature_bake.py
 runtime/custom_nodes/koiforge_kkm/engine/tools/review_kk_slider_expressions.py
 runtime/custom_nodes/koiforge_kkm_region/tools/lash_region.py
 runtime/custom_nodes/koiforge_kkm_region/tools/root_region.py
+apps/head/backend/k05/bake.py
+apps/head/backend/k05/cover.py
+apps/head/backend/k05/tools/export_eye_art.py
+apps/head/backend/k05/tools/export_kk_native_head_face.py
+apps/head/backend/k05/tools/kk_head_transfer/export.py
+apps/head/backend/k05/tools/render_kk_native_package_replay.py
+apps/head/backend/kkm/koiforge_kkm_v2/eye_detail/apply_detail.py
+apps/head/backend/kkm/koiforge_kkm_v2/eye_detail/isolate.py
+apps/head/backend/kkm/koiforge_kkm_v2/eye_detail/scan.py
+apps/head/backend/kkm/koiforge_kkm_v2/eye_detail/verify.py

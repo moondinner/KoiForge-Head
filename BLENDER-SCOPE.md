@@ -4,6 +4,8 @@ blender-workers.txt 所列团队拥有权利的 Blender 脚本及其构建副本
 
 独立 Python 拟合、滑杆求解、形变数组生成和睫毛位移求解工具在 KoiForge-Head 工作台仓库中按 MIT 授权，见该仓库的 LICENSE。工作台以命令行和文件调用本机 Blender，不附带 Blender 本体。第三方声明见工作台仓库 notices/ 和 apps/openagi/LICENSE-OpenAGI。私有模板、游戏资源和用户作品不属于本项目授权内容。
 
+本次新增的 10 个 Blender 脚本沿用 GPL-3.0-or-later，不适用下述历史额外许可。
+
 ## 历史版本的额外许可 · GPL 第 3 版第 7 条 · RC2 · 2026-12-30
 
 以下保留原授权文本，仅涉及按旧版社区许可证发布的组合。当前工作台及自研 KKM 核心采用 MIT，下面的旧版条款不限制 MIT 授予的权利。

@@ -103,6 +103,8 @@ def execute(stage,t,parent,files,hashes,opt):
         if stage=='lid_draft':t.call('kk_workbench_slider_eyelids','prepare',f,lids,model)
         else:
             t.call('kk_workbench_slider_eyelids','bake',f,lids,model,t.asset('eyelidL'),t.asset('eyelidR'))
+            from . import eye_detail
+            eye_detail.finish(t,lids)
             model_record(t,lids/'head_lower_eyelids.blend',stage)
     else:raise ValueError(stage)
 
@@ -119,6 +121,9 @@ def run(stage,parent,keys=(),**options):
         if digest(f)!=hashes[k]:raise ValueError('源图已变化，请刷新并重跑 '+k)
     recipe=dict(stage=stage,interface=digest(Path(__file__)),engine=core.check_engine(),options=options,
                 parent=parent.get('id'),files=hashes,role=src['role'])
+    if stage=='lids':
+        from . import eye_detail
+        recipe['eyeDetail']=eye_detail.version()
     code=ident(recipe)
     base=root()/stage
     index=base/(code+'.json')

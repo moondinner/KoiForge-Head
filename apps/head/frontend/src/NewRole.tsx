@@ -3,7 +3,7 @@ import type {FormEvent} from 'react'
 import {ArrowRight, ScanFace, Upload, X} from 'lucide-react'
 import {PORTRAIT_LABEL as label} from './api'
 
-type Props = {names:string[],close:()=>void,created:(id:string)=>void}
+type Props = {names:string[],close:()=>void,created:(id:string,portrait:boolean)=>void}
 
 function Portrait({file,disabled,change,issue,warn}:{
   file?:File,disabled:boolean,change:(file?:File)=>void,issue?:string,warn:(s:string)=>void
@@ -83,7 +83,7 @@ export default function NewRole({names,close,created}:Props){
       if(!response.ok||!result?.id){
         throw Error(typeof result?.detail==='string'?result.detail:'创建失败，请检查图片和角色名。')
       }
-      created(result.id)
+      created(result.id,!!file)
     }catch(err){
       warn(err instanceof Error&&!(err instanceof TypeError)?err.message:'连接中断，请刷新角色库确认是否已创建。')
       sending.current=false
@@ -105,7 +105,7 @@ export default function NewRole({names,close,created}:Props){
           change={next=>{setFile(next);warn('')}}/>
         <small>支持 PNG、JPEG 和 WebP，图片不超过 16 MiB，短边至少 320 像素。</small>
       </div>
-      <p className="rs-new-next">{file?'头像将保存为首版原图，创建后可核对并采用。':
+      <p className="rs-new-next">{file?'头像将保存为首版原图，创建后可直接点击「制作完整头部」。':
         '创建后可在默认造型的「原图」页上传头像。'}</p>
       {error&&<p role="alert">{error}</p>}
       <div className="rs-new-actions">
